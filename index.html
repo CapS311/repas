@@ -206,7 +206,7 @@ html{overscroll-behavior-y:none}body{-webkit-touch-callout:none}
 <dialog id="dlg" aria-labelledby="dt"><div class="head"><h2 id="dt"></h2><button class="ic" id="close" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="body" id="db"></div></dialog>
 <nav aria-label="Écrans"><div><a href="#menu" id="n-m"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Menu</a><a href="#trier" id="n-t"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="3"/><path d="M5 7.500 3.500 8a2 2 0 0 0-1 2.500l3 8.500M11.500 12l2 2 3.500-4"/></svg>Trier<span id="nb"></span></a><a href="#recettes" id="n-r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.5 2.5 0 0 1-5 0V3M4.5 12.5V21M21 14h-4c-1-5 0-9 4-11v18" transform="translate(.5)"/></svg>Recettes</a><a href="#courses" id="n-c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7ZM8 9l3-6M16 9l-3-6"/></svg>Courses</a></div></nav>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Annuler</button></div>
-<script src="recettes-6.js"></script><script src="dessins-5.js"></script><script src="photos-6.js"></script><script src="produits-1.js"></script>
+<script src="recettes-7.js"></script><script src="dessins-5.js"></script><script src="photos-6.js"></script><script src="produits-1.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), eur = x => x.toFixed(2).replace(".",",")+" €", maj = t => t[0].toUpperCase()+t.slice(1), pl = (w,n) => n > 1 ? w+"s" : w;
@@ -216,7 +216,7 @@ const jour = (s,n) => { const [y,m,d] = s.split("-").map(Number); return new Dat
 // La semaine commence le lundi en cours, ou le lundi suivant si on est samedi ou dimanche.
 const lundi = () => { const d = new Date(), w = (d.getDay()+6)%7; return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-w+(w>4?7:0))); };
 const copy = o => JSON.parse(JSON.stringify(o));
-let st = {start:lundi(),meals:generer({},rng(7)),excl:[],cart:{},home:[],fav:[],oui:[],non:[],deux:true,nuit:false,prof:null};
+let st = {start:lundi(),meals:generer({},rng(7)),excl:[],cart:{},home:[],fav:[],oui:[],non:[],deux:false,rythme:2,nuit:false,prof:null};
 let prev = null, ref = null, ready = false, timer, chain = Promise.resolve(), filtre = "tous", but = null; // but = repas à remplacer depuis la fenêtre
 
 const applique = () => { regle(st.prof); gouts(st.oui,st.non); document.documentElement.toggleAttribute("data-nuit",st.nuit); };
@@ -230,7 +230,7 @@ function valide(o) {
   const l = (a,D) => (Array.isArray(a) ? a : []).filter(k => Object.hasOwn(D,k)), cart = {};
   for (const k in ING) if (o.cart?.[k] > 0) cart[k] = +o.cart[k];
   const id = (x,m) => BY[x]?.m === m ? x : null;
-  return {start:o.start,meals:o.meals.map(x => ({b:id(x?.b,"b"),d:id(x?.d,"d")})),excl:l(o.excl,ING),cart,home:l(o.home,ING),fav:l(o.fav,BY),oui:l(o.oui,BY),non:l(o.non,BY),deux:o.deux !== false,nuit:o.nuit === true,prof:profil(o.prof)};
+  return {start:o.start,meals:o.meals.map(x => ({b:id(x?.b,"b"),d:id(x?.d,"d")})),excl:l(o.excl,ING),cart,home:l(o.home,ING),fav:l(o.fav,BY),oui:l(o.oui,BY),non:l(o.non,BY),deux:o.rythme === 2 && o.deux === true,rythme:2,nuit:o.nuit === true,prof:profil(o.prof)};
 }
 const plate = (id,l = "lazy") => `<img class="ph" src="photos/${PHOTO[id]}.webp" data-r="${id}" width="640" height="640" loading="${l}" decoding="async" draggable="false" alt="">`, vig = k => `<img src="${vignette(k)}" width="42" alt="">`,
   produit = k => PRODUIT.has(k) ? `<img class="pr" src="produits/${k}.webp" data-v="${k}" width="58" height="58" loading="lazy" alt="">` : vig(k);
@@ -260,7 +260,7 @@ function drawWeek() {
     +(D ? `<article class="soir"><div class="photo">${plate(x.d)}</div>${coeur(x.d)}<div class="txt"><div class="quand"><p class="lab">${dj === a ? "Ce soir" : "Dîner"}</p>${db ? '<span class="tag">Cuisine pour 2 soirs</span>' : re ? '<span class="tag">Déjà prêt, à réchauffer</span>' : ""}</div><button class="go ti" data-o="${dj}d">${D.n}</button><p class="info">${faits(x.d,re ? 5 : D.t)}</p><div class="duo"><button class="voir" data-o="${dj}d">Voir la recette</button><button class="sw" data-s="${dj}d" aria-label="Changer ${D.n}">Changer</button></div></div></article>` : vide("d"))
     +`<div class="need"><p><b>${k}</b> kcal sur ${BES.k}<span class="bar" style="display:block"><i style="width:${Math.min(100,k/BES.k*100)}%"></i></span></p><p><b>${p} g</b> de protéines sur ${BES.p}<span class="bar" style="display:block"><i style="width:${Math.min(100,p/BES.p*100)}%"></i></span></p></div>`;
   $("plan").innerHTML = M.map((y,i) => { const r = BY[y.d]; if (!r || reste(M,i)) return ""; const two = double(M,i); return `<button data-j="${i}">${plate(y.d)}<span><small>${JOURS[i]}${two ? " et "+JOURS[i+1].toLowerCase() : ""}</small>${r.n}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join("")
-    +`<p class="note" style="margin-top:12px">${eur(b.cout)} de quantités cuisinées dans la semaine, sur 49 € maximum.</p>`;
+    +`<p class="note" style="margin-top:12px">${eur(b.cout)} de quantités cuisinées dans la semaine. En caisse&nbsp;: ${eur(caisse(M))}, pour un budget de 49 €.</p>`;
 }
 const FIL = {tous:["Tous",() => true],fav:["Favoris",r => st.fav.includes(r.id)],b:["Petit-déj",r => r.m === "b"],d:["Dîner",r => r.m === "d"],vite:["20 min ou moins",r => r.t <= 20],vege:["Sans viande ni poisson",r => !r.viande && !r.poisson],oui:["Validées",r => st.oui.includes(r.id)],non:["Refusées",r => st.non.includes(r.id)],deux:["Bon réchauffé",r => r.m === "d" && !r.nb],four:["Au four",r => r.four]};
 const plat = t => t.toLowerCase().replaceAll("œ","oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -298,12 +298,13 @@ function glisse() {
 function drawRecs() {
   $("deck").hidden = !tri; $("tout").hidden = tri;
   if (tri) return drawDeck();
-  $("fl").innerHTML = puces(["tous","oui","fav","non","b","d","vite","vege","deux","four"],filtre);
+  $("fl").innerHTML = puces(["tous","oui","fav","non","b","d","vite","vege",...(st.deux ? ["deux"] : []),"four"],filtre);
   const ens = new Set([...possibles("b",st.excl),...possibles("d",st.excl)]), ok = r => ens.has(r), L = trouve(REC.filter(FIL[filtre][1]).filter(ok),$("q").value);
   $("dates").textContent = `${L.length} ${pl("recette",L.length)}`;
   $("rl").innerHTML = L.map(r => carte(r,`data-v="${r.id}"`)).join("") || `<p class="box" style="grid-column:1/-1">${filtre === "fav" && !st.fav.length ? "Aucun favori pour l'instant. Touche le cœur d'une recette pour la retrouver ici." : "Aucune recette trouvée."}</p>`;
 }
 const achat = x => x.pack ? `${x.n} ${pl(x.pack,x.n)} de ${gros(x.k,ING[x.k].w[0])}` : gros(x.k,x.a);
+const sert = k => st.meals.reduce((a,x) => a+["b","d"].filter(m => PO[x[m]]?.i[k]).length,0); // nombre de repas qui utilisent un produit
 function liste() { const L = courses(st.meals); return {L,buy:L.filter(x => !st.home.includes(x.k)),home:L.filter(x => st.home.includes(x.k))}; }
 const RAYONS = ["Légumes","Fruits et fruits à coque","Viandes","Poissons","Œufs et produits laitiers","Légumes secs et tofu","Céréales et féculents","Épicerie"];
 const epices = () => [...new Set(st.meals.flatMap(x => [x.b,x.d]).flatMap(i => BY[i] ? BY[i].pl.replace(", facultatif","").split(", ") : []))].filter(x => x !== "rien").sort((a,b) => a.localeCompare(b,"fr"));
@@ -313,8 +314,8 @@ function drawShop() {
   $("tot").textContent = eur(tot);
   $("bar").style.width = (buy.length ? (buy.length-n)/buy.length*100 : 100)+"%";
   $("eq").textContent = !L.length ? "Aucun repas prévu." : n ? `Il reste ${n} ${pl("article",n)} à prendre sur ${buy.length}.` : "Tout est dans le panier.";
-  const ligne = x => `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}" ${ok(x) ? "checked" : ""}>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>${achat(x)}${ING[x.k].b ? "<br>"+ING[x.k].b : ""}</small></span><b>${ING[x.k].est ? "≈ " : ""}${eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${ING[x.k].n}">J'en ai</button></div>`;
-  $("shop").innerHTML = RAYONS.map(f => { const G = buy.filter(x => ING[x.k].f === f), p = G.filter(ok).length; return G.length ? `<section><h2>${f}<small>${p === G.length ? "Tout est pris" : p+" sur "+G.length}</small></h2>${G.filter(x => !cache || !ok(x)).map(ligne).join("")}</section>` : ""; }).join("")
+  const ligne = x => `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}" ${ok(x) ? "checked" : ""}>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>${achat(x)}${x.pack && sert(x.k) > 1 ? `, pour ${sert(x.k)} repas` : ""}${ING[x.k].b ? "<br>"+ING[x.k].b : ""}</small></span><b>${ING[x.k].est ? "≈ " : ""}${eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${ING[x.k].n}">J'en ai</button></div>`;
+  $("shop").innerHTML = RAYONS.map(f => { const G = buy.filter(x => ING[x.k].f === f), p = G.filter(ok).length; return G.length ? `<section><h2>${f}<small>${p === G.length ? "Tout est pris" : p+" sur "+G.length}</small></h2>${G.filter(x => !cache || !ok(x)).map(ligne).join("")}${f === "Viandes" || G.some(x => x.k === "saumon") ? `<p class="note" style="margin-top:10px">En rentrant, congèle ce que tu ne cuisines pas dans les 2 jours. Sors-le la veille au réfrigérateur.</p>` : ""}</section>` : ""; }).join("")
     +(home.length ? `<section><h2>Déjà chez toi</h2>${home.map(x => `<div class="it h"><label>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>Vérifie qu'il t'en reste ${gros(x.k,x.q)}</small></span></label><button data-h="${x.k}">À acheter</button></div>`).join("")}</section>` : "")
     +(epices().length ? `<section><h2>À vérifier dans le placard</h2><p class="note">${epices().join(", ")}. Non compté dans le total.</p></section>` : "")
     +`<p class="note" style="margin-top:18px">Le signe ≈ marque un produit vendu à la pièce ou au poids : le prix est réel, mais le poids est estimé.</p>`;
@@ -356,7 +357,7 @@ function choix(w) {
 }
 function listeChoix() {
   const i = +but[0], m = but[1], cur = st.meals[i][m], used = st.meals.map(x => x[m]), ks = new Set(st.meals.flatMap(x => ["b","d"].filter(n => x[n] && x[n] !== cur).flatMap(n => Object.keys(BY[x[n]].i))));
-  $("cfl").innerHTML = puces(["tous","oui","fav","vite","vege"].concat(m === "d" ? ["deux","four"] : []),cf);
+  $("cfl").innerHTML = puces(["tous","oui","fav","vite","vege"].concat(m === "d" ? (st.deux ? ["deux","four"] : ["four"]) : []),cf);
   const L = trouve(pool(m,st.excl).filter(r => r.id !== cur).filter(FIL[cf][1]),$("cq").value).map(r => ({r,u:used.includes(r.id),k:Object.keys(r.i).filter(k => !ks.has(k)).length,f:st.fav.includes(r.id),o:st.oui.includes(r.id)})).sort((a,b) => a.u-b.u || b.o-a.o || b.f-a.f || a.k-b.k);
   $("cl").innerHTML = L.map(({r,u,k}) => carte(r,`data-p="${but}${r.id}"`,"<br>"+(u ? "Déjà prévu cette semaine" : k ? `${k} ${pl("ingrédient",k)} en plus à acheter` : "Rien de plus à acheter"))).join("") || `<p class="box" style="grid-column:1/-1">Aucun plat trouvé avec ce filtre.</p>`;
 }
@@ -364,7 +365,7 @@ function reglages() {
   const p = st.prof || {}, o = (v,t,c) => `<option value="${v}" ${v == c ? "selected" : ""}>${t}</option>`;
   show("Réglages",`<h3 style="margin-top:4px">Ton profil</h3><div class="f2"><label>Sexe<select id="p-sexe">${o("h","Homme",p.sexe)}${o("f","Femme",p.sexe)}</select></label><label>Âge<input id="p-age" type="number" inputmode="numeric" min="18" max="99" value="${p.age ?? ""}"></label><label>Taille en cm<input id="p-taille" type="number" inputmode="numeric" min="120" max="230" value="${p.taille ?? ""}"></label><label>Poids en kg<input id="p-poids" type="number" inputmode="decimal" step="0.1" min="35" max="250" value="${p.poids ?? ""}"></label></div>
   <label class="f1" style="margin-top:12px">Activité<select id="p-act">${["1.2","1.375","1.55","1.725"].map(k => o(k,ACT[k],p.act ?? 1.55)).join("")}</select></label><p class="box" id="p-res"></p>
-  <h3>Cuisine</h3><label class="f1">Rythme<select id="p-deux">${o(1,"Un soir pour deux dîners",+st.deux)}${o(0,"Tous les soirs",+st.deux)}</select></label>
+  <h3>Cuisine</h3><label class="f1">Rythme<select id="p-deux">${o(1,"Un plat pour deux soirs de suite",+st.deux)}${o(0,"Un plat différent chaque soir",+st.deux)}</select></label>
   <h3>Apparence</h3><label class="f1">Couleurs<select id="p-nuit">${o(0,"Claires",+st.nuit)}${o(1,"Sombres",+st.nuit)}</select></label>
   <h3>Aliments</h3><p class="note" style="margin:0">${st.excl.length ? "Exclus : "+st.excl.map(k => ING[k].n).join(", ")+"." : "Aucun aliment exclu."}</p><button class="big" id="go-ex">Exclure des aliments</button>
   <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p>`);
@@ -379,7 +380,7 @@ function exclure() {
 function repare() { // remplace les plats devenus impossibles en gardant l'équilibre
   for (const m of ["b","d"]) { const P = pool(m,st.excl); st.meals.forEach((x,i) => { if (P.some(r => r.id === x[m])) return;
     const duo = m === "d" && st.deux && i < 6; let best = null, bs = 1e9;
-    for (const r of P) { if (duo && r.nb) continue; const t = copy(st.meals); t[i][m] = r.id; if (duo) t[i-i%2].d = t[i-i%2+1].d = r.id; const s = note(t,st.fav); if (s < bs) { bs = s; best = r.id; } }
+    for (const r of P) { if (duo && r.nb) continue; const t = copy(st.meals); t[i][m] = r.id; if (duo) t[i-i%2].d = t[i-i%2+1].d = r.id; const s = note(t,st.fav,st.deux); if (s < bs) { bs = s; best = r.id; } }
     if (best && duo) pose(i,m,best); else x[m] = best; }); }
 }
 let elan = 0, dort = 0; // glisser à deux doigts sur un pavé tactile
@@ -387,7 +388,7 @@ $("pile").addEventListener("wheel",e => { if (Math.abs(e.deltaX) <= Math.abs(e.d
 $("ret").onclick = () => { const id = passe.pop(); if (!id) return; vote(id,""); ordre.splice(ordre.indexOf(BY[id]),1); ordre.unshift(BY[id]); if (df !== "tous" && df !== BY[id].m) df = "tous"; drawDeck(); };
 $("compo").onclick = () => { const t = st.oui.length; location.hash = "#menu"; change(() => { st.start = lundi(); dj = null; nouvelle(); st.home = st.home.filter(k => GARDE.includes(k)); },`Semaine composée avec tes ${t} ${pl("recette",t)} ${pl("validée",t)}`); };
 addEventListener("keydown",e => { if (vue() !== "t" || $("dlg").open || /INPUT|SELECT/.test(e.target.tagName)) return; if (e.key === "ArrowLeft") trie("oui"); if (e.key === "ArrowRight") trie("non"); });
-const nouvelle = () => { st.meals = generer(st); st.cart = {}; };
+const nouvelle = () => { st.meals = generer({...st,avant:st.meals.flatMap(x => [x.b,x.d])}); st.cart = {}; };
 $("gen").onclick = () => change(() => { st.start = lundi(); dj = null; nouvelle(); st.home = st.home.filter(k => GARDE.includes(k)); },"Nouvelle semaine générée");
 $("releve").textContent = jour(RELEVE,0).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 $("open-set").onclick = reglages; $("close").onclick = () => $("dlg").close();
@@ -413,7 +414,7 @@ document.addEventListener("click",e => {
   const b = e.target.closest("button"); if (!b || !ready) return; if (saute && performance.now()-saute < 250 && b.closest(".sl")) return; const {o,s,p,f,h,k,v,j,e:et,t,q} = b.dataset;
   if (b.id === "go-ex") exclure();
   else if (b.id === "exp") { const t = "repas:"+btoa(JSON.stringify(st)), fin = m => { $("imp-r").textContent = m; }; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => fin("Tes choix sont copiés."),() => { $("imp").value = t; $("imp").select(); fin("La copie automatique a échoué. Copie le code affiché dans le champ."); }); }
-  else if (b.id === "imp-ok") { let v = null; try { v = valide(JSON.parse(atob($("imp").value.trim().replace(/^repas:/,"")))); } catch {} if (v) { $("dlg").close(); dj = null; change(() => { st = v; applique(); },"Tes choix sont repris"); } else $("imp-r").textContent = "Ce code n'est pas complet. Copie-le à nouveau depuis l'autre appareil."; }
+  else if (b.id === "imp-ok") { let v = null; try { v = valide(JSON.parse(atob($("imp").value.trim().replace(/^repas:/,"")))); } catch {} if (v) { $("dlg").close(); dj = null; change(() => { st = v; applique(); st.meals = st.deux ? st.meals : varie(st.meals,st); },"Tes choix sont repris"); } else $("imp-r").textContent = "Ce code n'est pas complet. Copie-le à nouveau depuis l'autre appareil."; }
   else if (q) { const id = b.dataset.id, deja = st[q].includes(id); vote(id,deja ? "" : q); passe = passe.filter(x => x !== id); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed",st[x.dataset.q].includes(id))); draw(); }
   else if (et) b.setAttribute("aria-pressed",b.getAttribute("aria-pressed") !== "true");
   else if (j) { dj = +j; draw(); if (b.closest("#plan")) scrollTo({top:0}); else document.querySelector(`#days [data-j="${j}"]`).focus({preventScroll:true}); }
@@ -424,7 +425,8 @@ document.addEventListener("click",e => {
   else if (h) { const on = !st.home.includes(h); change(() => { st.home = on ? [...st.home,h] : st.home.filter(x => x !== h); delete st.cart[h]; },`${on ? "Déjà chez toi" : "À acheter"} : ${ING[h].n}`); }
 });
 function pret(t) { ready = true; $("gen").disabled = $("open-set").disabled = false; msg(t); }
-function local() { if (ready) return; try { st = valide(JSON.parse(localStorage.getItem(KEY))) || st; } catch {} applique(); draw(); pret(""); }
+function local() { if (ready) return; let brut = null; try { brut = JSON.parse(localStorage.getItem(KEY)); st = valide(brut) || st; } catch {} applique();
+  const m = brut && brut.rythme !== 2 ? varie(st.meals,st) : st.meals; pret(""); if (m !== st.meals) change(() => { st.meals = m; },"Un plat différent chaque soir"); else draw(); }
 draw();
 local(); navigator.storage?.persist?.();
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");

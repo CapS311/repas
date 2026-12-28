@@ -455,27 +455,52 @@ function courses(meals) { // k, q = quantité utilisée, n = nombre à acheter, 
   return Object.entries(Q).map(([k,q]) => { const g = ING[k], t = g.w ? g.w[0] : g.u === "pc" ? 1 : 50, n = Math.ceil(q/t-1e-9), a = n*t;
     return {k,q,n,a,pack:g.w?.[1],c:Math.round(g.p*(g.u === "pc" ? a : a/1000)*100)/100}; });
 }
-function note(meals,fav = []) { // plus bas = mieux
+function note(meals,fav = [],deux = false) { // plus bas = mieux
   const b = bilan(meals); let s = Math.max(0,2-b.legume)*50+Math.max(0,2-b.poisson)*50+(b.gras ? 0 : 50)+Math.max(0,b.poisson-4)*12+Math.max(0,b.rouge-2)*30;
   const vus = new Set();
   meals.forEach((x,i) => { const d = BY[x.d], e = i && BY[meals[i-1].d];
-    if (d && e && d !== e && d.base === e.base) s += 6; if (i && x.b && x.b === meals[i-1].b) s += 12;
-    if (x.d && !reste(meals,i)) { if (vus.has(x.d)) s += 40; vus.add(x.d); }
+    if (d && e && d !== e && d.base === e.base) s += 8; if (d && i < 5 && !(deux && reste(meals,i))) s += Math.max(0,d.t-30)*.2; // plus rapide en semaine
+    if (i && x.b && x.b === meals[i-1].b) s += 12;
+    if (x.d && !(deux && reste(meals,i))) { if (vus.has(x.d)) s += deux ? 40 : 200; vus.add(x.d); }
     for (const r of [x.b,x.d]) { if (fav.includes(r)) s -= 5; if (r && !OUI.has(r)) s += (OUI.size ? 9 : 0)-6*affinite(BY[r]); } });
-  const L = courses(meals); s += Math.max(0,L.reduce((a,x) => a+x.c,0)-SEMAINE+1)*4; // reste sous le budget en caisse
+  const L = courses(meals); s += Math.max(0,L.reduce((a,x) => a+x.c,0)-SEMAINE+1)*8; // reste sous le budget en caisse
   return s+L.reduce((a,x) => a+(ING[x.k].long ? .7 : 1.2)*x.c,0); // limite les paquets entamés
 }
-function generer({excl = [],fav = [],deux = true} = {},rnd = Math.random) {
-  const B0 = pool("b",excl), D0 = pool("d",excl); let best, bs = 1e9;
+// Évite de reproposer les plats de la semaine d'avant, sauf s'il ne reste plus assez de choix.
+const neuf = (T,avant = []) => { const N = T.filter(r => !avant.includes(r.id)); return N.length >= 14 ? N : T; };
+// Remplace un repas à la fois tant que la semaine s'améliore : c'est ce qui fait partager les paquets entre plusieurs plats.
+function affine(meals,places,{excl = [],fav = [],deux = false,avant = []} = {},rnd = Math.random) {
+  const m = meals.map(x => ({...x})); let s = note(m,fav,deux);
+  const P = {}; for (const k of ["b","d"]) { const T = pool(k,excl), o = T.filter(r => OUI.has(r.id)); P[k] = [...melange(neuf(o,avant),rnd).slice(0,30),...melange(neuf(T.filter(r => !OUI.has(r.id)),avant),rnd).slice(0,40)]; }
+  for (let tour = 0; tour < 3; tour++) { let mieux = false;
+    for (const [k,...J] of melange(places,rnd)) { let garde = m[J[0]][k];
+      for (const r of P[k]) { if (J.length > 1 && k === "d" && r.nb) continue; for (const j of J) m[j][k] = r.id; const n = note(m,fav,deux); if (n < s-1e-6) { s = n; garde = r.id; mieux = true; } }
+      for (const j of J) m[j][k] = garde; }
+    if (!mieux) break; }
+  return m;
+}
+function varie(meals,o,rnd) { // un plat différent chaque soir : garde le premier soir, change le second
+  const vus = new Set(), J = []; meals.forEach((x,i) => { if (x.d && vus.has(x.d)) J.push(["d",i]); vus.add(x.d); });
+  return J.length ? affine(meals,J,{...o,deux:false},rnd) : meals;
+}
+const caisse = m => courses(m).reduce((a,x) => a+x.c,0);
+function generer(o = {},rnd = Math.random) { // jusqu'à 4 essais pour tenir dans le budget de la semaine
+  let m = compose(o,rnd);
+  for (let i = 0; i < 3 && caisse(m) > SEMAINE; i++) { const n = compose(o,rnd); if (note(n,o.fav,o.deux) < note(m,o.fav,o.deux)) m = n; }
+  return m;
+}
+function compose({excl = [],fav = [],deux = false,avant = []} = {},rnd = Math.random) {
+  const tire = k => { const T = pool(k,excl); return [...neuf(T.filter(r => OUI.has(r.id)),avant),...neuf(T.filter(r => !OUI.has(r.id)),avant)]; }, B0 = tire("b"), D0 = tire("d"); let best, bs = 1e9;
   const vivier = (P,n) => { const o = P.filter(r => OUI.has(r.id)); return o.length >= n ? o : o.concat(melange(P.filter(r => !OUI.has(r.id)),rnd).sort((a,b) => affinite(b)-affinite(a)).slice(0,Math.max(12,n))); };
-  for (let t = 0; t < 600; t++) { // surtout des recettes validées, puis quelques essais plus larges pour garder l'équilibre
+  for (let t = 0; t < 300; t++) { // surtout des recettes validées, puis quelques essais plus larges pour garder l'équilibre
     const large = t%4 === 3, B = large ? B0 : vivier(B0,4), D = large ? D0 : vivier(D0,deux ? 5 : 8), R = D.filter(r => !r.nb);
     const b4 = melange(B,rnd).slice(0,4), b = [0,1,2,3,0,1,2].map(i => b4.length ? b4[i%b4.length].id : null); let d;
     if (deux) { const p = melange(R,rnd), s = melange(D,rnd).find(r => !p.slice(0,3).includes(r)) || D[0]; d = [0,0,1,1,2,2].map(i => p.length ? p[i%p.length].id : null).concat(s?.id ?? null); }
     else { const p = melange(D,rnd); d = b.map((_,i) => p.length ? p[i%p.length].id : null); }
-    const m = b.map((x,i) => ({b:x,d:d[i]})), s = note(m,fav);
+    const m = b.map((x,i) => ({b:x,d:d[i]})), s = note(m,fav,deux);
     if (s < bs) { bs = s; best = m; }
   }
-  return best;
+  if (best.some(x => !x.b || !x.d)) return best;
+  return affine(best,[["b",0,4],["b",1,5],["b",2,6],["b",3],...(deux ? [["d",0,1],["d",2,3],["d",4,5],["d",6]] : best.map((_,i) => ["d",i]))],{excl,fav,deux,avant},rnd);
 }
-if (typeof module !== "undefined") module.exports = {gouts,affinite,ING,REC,BY,CAP,PO:() => PO,BES:() => BES,regle,pool,rng,bilan,generer,note,courses,reste,double};
+if (typeof module !== "undefined") module.exports = {gouts,affinite,ING,REC,BY,CAP,PO:() => PO,BES:() => BES,regle,pool,rng,bilan,generer,varie,note,courses,reste,double};
