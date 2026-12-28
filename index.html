@@ -270,7 +270,7 @@ let tri = true, df = "tous", passe = [], saute = null;
 const ordre = (() => { const r = rng(11), a = m => melange(REC.filter(x => x.m === m),r), B = a("b"), D = a("d"), L = []; while (B.length || D.length) { L.push(...D.splice(0,2),...B.splice(0,1)); } return L; })();
 const restantes = (f = df) => { const ok = new Set([...possibles("b",st.excl),...possibles("d",st.excl)]), vu = new Set([...st.oui,...st.non]); return ordre.filter(r => ok.has(r) && !vu.has(r.id) && (f === "tous" || r.m === f)); };
 function drawDeck() {
-  const L = restantes(), t = st.oui.length, sl = (r,c) => `<article class="sl ${r.m} ${c}" ${c ? 'aria-hidden="true"' : `id="sl" data-id="${r.id}"`}>${c ? "" : '<span class="st y">Je valide</span><span class="st n">Non</span>'}${plate(r.id,"eager")}<div class="bas"><p>${NOM[r.m]}</p>${c ? `<h2 class="nom">${r.n}</h2>` : `<button class="nom ti" data-v="${r.id}">${r.n}</button>`}<p>${faits(r.id,r.t)}</p></div></article>`;
+  const L = restantes(), t = st.oui.length, sl = (r,c) => `<article class="sl ${r.m} ${c}" ${c ? 'aria-hidden="true"' : `id="sl" data-id="${r.id}"`}>${c ? "" : '<span class="st y">Je valide</span><span class="st n">Non</span>'}${plate(r.id,"eager").replace('decoding="async"','decoding="sync"')}<div class="bas"><p>${NOM[r.m]}</p>${c ? `<h2 class="nom">${r.n}</h2>` : `<button class="nom ti" data-v="${r.id}">${r.n}</button>`}<p>${faits(r.id,r.t)}</p></div></article>`;
   $("dfl").innerHTML = puces(["tous","d","b"],df); $("pile").classList.toggle("court",!!t);
   $("pile").innerHTML = L.length ? (L[1] ? sl(L[1],"next") : "")+sl(L[0],"") : `<p class="box">Tu as tout trié. Retrouve tes choix dans Recettes, avec les filtres Validées et Refusées.</p>`;
   $("ret").hidden = !passe.length; $("nb").textContent = restantes("tous").length || "";
@@ -406,7 +406,7 @@ $("masque").onclick = () => { cache = !cache; $("masque").setAttribute("aria-pre
 $("copy").onclick = async () => { const t = liste().buy.map(x => `- ${ING[x.k].n} : ${achat(x)}`).join("\n"); let ok = 1;
   try { await navigator.clipboard.writeText(t); } catch { ok = 0; }
   $("copy").textContent = ok ? "Liste copiée" : "La copie a échoué"; setTimeout(() => { $("copy").textContent = "Copier la liste"; },2500); };
-addEventListener("error",e => { const i = e.target; if (i.dataset?.r) { i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
+addEventListener("error",e => { const i = e.target; if (i.dataset?.r) { if (!i.src.includes("?")) { i.src += "?direct"; return; } i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
 addEventListener("hashchange",() => { draw(); scrollTo(0,0); });
 document.addEventListener("click",e => {
   const b = e.target.closest("button"); if (!b || !ready) return; if (saute && performance.now()-saute < 250 && b.closest(".sl")) return; const {o,s,p,f,h,k,v,j,e:et,t,q} = b.dataset;
