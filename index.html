@@ -139,7 +139,7 @@ input[type=search],input[type=number],select{font:500 16px Figtree,system-ui,san
 #aide{margin-top:12px}
 #shop section{padding-top:22px}#shop h2{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px}#shop h2 small{font:500 14px Figtree,system-ui,sans-serif;color:var(--soft)}
 .it{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
-.it label{flex:1;display:grid;grid-template-columns:30px 40px 1fr auto;align-items:center;gap:12px;padding:8px 0;min-height:62px;cursor:pointer;line-height:1.25;font-weight:600}.it label img{width:40px}
+.it label{flex:1;display:grid;grid-template-columns:30px 58px 1fr auto;align-items:center;gap:12px;padding:8px 0;min-height:62px;cursor:pointer;line-height:1.25;font-weight:600}.it label img{width:46px;justify-self:center}.it label .pr{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:14px;padding:3px}
 .it input{appearance:none;width:28px;height:28px;border:2px solid var(--soft);border-radius:50%;margin:0;display:grid;place-items:center}
 .it input:checked{background:var(--act);border-color:var(--act)}.it input:checked::after{content:"";width:12px;height:6px;border:solid var(--on);border-width:0 0 3px 3px;rotate:-45deg;margin-top:-4px}
 .it small{display:block;font-size:14px;color:var(--soft);font-weight:500}.it b{white-space:nowrap;font-size:15px;font-weight:600}.it.ok label>*:not(input){opacity:.5}.it.ok span{text-decoration:line-through}
@@ -202,11 +202,11 @@ html{overscroll-behavior-y:none}body{-webkit-touch-callout:none}
 <button class="big" id="compo">Composer ma semaine</button></div>
 <div id="tout"><div class="filt"><input type="search" id="q" placeholder="Chercher un plat ou un ingrédient" aria-label="Chercher un plat ou un ingrédient"><div class="chips" id="fl"></div></div><div class="grid" id="rl"></div></div></div>
 <div id="courses" hidden><div class="sum"><div class="t"><div><b id="tot"></b>à payer chez Carrefour</div><button id="copy">Copier la liste</button></div><div class="bar" aria-hidden="true"><i id="bar"></i></div><p id="eq"></p></div><div class="lig"><button id="masque" aria-pressed="false">Masquer les pris</button><button id="dispo" aria-pressed="false">J'ai déjà…</button></div><p class="box" id="aide" hidden>Touche « J'en ai » pour retirer un article de ta liste. Il ne compte plus dans le total.</p><div id="shop"></div></div>
-<footer id="pied">Les calories et les protéines sont des estimations. Prix en Drive chez Carrefour, relevés le <span id="releve"></span>. Ils peuvent changer, et différer un peu en rayon. Photos : TheMealDB et Unsplash.</footer></main>
+<footer id="pied">Les calories et les protéines sont des estimations. Prix en Drive chez Carrefour, relevés le <span id="releve"></span>. Ils peuvent changer, et différer un peu en rayon. Photos des plats : TheMealDB et Unsplash. Photos des produits : Open Food Facts (CC BY-SA) et TheMealDB.</footer></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="head"><h2 id="dt"></h2><button class="ic" id="close" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="body" id="db"></div></dialog>
 <nav aria-label="Écrans"><div><a href="#menu" id="n-m"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Menu</a><a href="#trier" id="n-t"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="3"/><path d="M5 7.500 3.500 8a2 2 0 0 0-1 2.500l3 8.500M11.500 12l2 2 3.500-4"/></svg>Trier<span id="nb"></span></a><a href="#recettes" id="n-r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.5 2.5 0 0 1-5 0V3M4.5 12.5V21M21 14h-4c-1-5 0-9 4-11v18" transform="translate(.5)"/></svg>Recettes</a><a href="#courses" id="n-c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7ZM8 9l3-6M16 9l-3-6"/></svg>Courses</a></div></nav>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Annuler</button></div>
-<script src="recettes-6.js"></script><script src="dessins-5.js"></script><script src="photos-6.js"></script>
+<script src="recettes-6.js"></script><script src="dessins-5.js"></script><script src="photos-6.js"></script><script src="produits-1.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), eur = x => x.toFixed(2).replace(".",",")+" €", maj = t => t[0].toUpperCase()+t.slice(1), pl = (w,n) => n > 1 ? w+"s" : w;
@@ -232,7 +232,8 @@ function valide(o) {
   const id = (x,m) => BY[x]?.m === m ? x : null;
   return {start:o.start,meals:o.meals.map(x => ({b:id(x?.b,"b"),d:id(x?.d,"d")})),excl:l(o.excl,ING),cart,home:l(o.home,ING),fav:l(o.fav,BY),oui:l(o.oui,BY),non:l(o.non,BY),deux:o.deux !== false,nuit:o.nuit === true,prof:profil(o.prof)};
 }
-const plate = (id,l = "lazy") => `<img class="ph" src="photos/${PHOTO[id]}.webp" data-r="${id}" width="640" height="640" loading="${l}" decoding="async" draggable="false" alt="">`, vig = k => `<img src="${vignette(k)}" width="42" alt="">`;
+const plate = (id,l = "lazy") => `<img class="ph" src="photos/${PHOTO[id]}.webp" data-r="${id}" width="640" height="640" loading="${l}" decoding="async" draggable="false" alt="">`, vig = k => `<img src="${vignette(k)}" width="42" alt="">`,
+  produit = k => PRODUIT.has(k) ? `<img class="pr" src="produits/${k}.webp" data-v="${k}" width="58" height="58" loading="lazy" alt="">` : vig(k);
 const coeur = id => { const on = st.fav.includes(id); return `<button class="hrt" data-f="${id}" aria-pressed="${on}" aria-label="Favori : ${BY[id].n}"><svg width="26" height="26" viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20.5 9C20.5 15 12 20 12 20Z"/></svg></button>`; };
 const nomIng = (k,q) => q > 1 && ING[k].pl || ING[k].n;
 const gros = (k,q) => { const g = ING[k]; return g.u === "pc" ? `${q === .5 ? "½" : q} ${nomIng(k,q)}` : q >= 1000 ? `${String(q/1000).replace(".",",")} ${g.u === "g" ? "kg" : "l"}` : `${q} ${g.u}`; };
@@ -312,9 +313,9 @@ function drawShop() {
   $("tot").textContent = eur(tot);
   $("bar").style.width = (buy.length ? (buy.length-n)/buy.length*100 : 100)+"%";
   $("eq").textContent = !L.length ? "Aucun repas prévu." : n ? `Il reste ${n} ${pl("article",n)} à prendre sur ${buy.length}.` : "Tout est dans le panier.";
-  const ligne = x => `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}" ${ok(x) ? "checked" : ""}>${vig(x.k)}<span>${maj(ING[x.k].n)}<small>${achat(x)}${ING[x.k].b ? "<br>"+ING[x.k].b : ""}</small></span><b>${ING[x.k].est ? "≈ " : ""}${eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${ING[x.k].n}">J'en ai</button></div>`;
+  const ligne = x => `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}" ${ok(x) ? "checked" : ""}>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>${achat(x)}${ING[x.k].b ? "<br>"+ING[x.k].b : ""}</small></span><b>${ING[x.k].est ? "≈ " : ""}${eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${ING[x.k].n}">J'en ai</button></div>`;
   $("shop").innerHTML = RAYONS.map(f => { const G = buy.filter(x => ING[x.k].f === f), p = G.filter(ok).length; return G.length ? `<section><h2>${f}<small>${p === G.length ? "Tout est pris" : p+" sur "+G.length}</small></h2>${G.filter(x => !cache || !ok(x)).map(ligne).join("")}</section>` : ""; }).join("")
-    +(home.length ? `<section><h2>Déjà chez toi</h2>${home.map(x => `<div class="it h"><label>${vig(x.k)}<span>${maj(ING[x.k].n)}<small>Vérifie qu'il t'en reste ${gros(x.k,x.q)}</small></span></label><button data-h="${x.k}">À acheter</button></div>`).join("")}</section>` : "")
+    +(home.length ? `<section><h2>Déjà chez toi</h2>${home.map(x => `<div class="it h"><label>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>Vérifie qu'il t'en reste ${gros(x.k,x.q)}</small></span></label><button data-h="${x.k}">À acheter</button></div>`).join("")}</section>` : "")
     +(epices().length ? `<section><h2>À vérifier dans le placard</h2><p class="note">${epices().join(", ")}. Non compté dans le total.</p></section>` : "")
     +`<p class="note" style="margin-top:18px">Le signe ≈ marque un produit vendu à la pièce ou au poids : le prix est réel, mais le poids est estimé.</p>`;
 }
@@ -406,7 +407,7 @@ $("masque").onclick = () => { cache = !cache; $("masque").setAttribute("aria-pre
 $("copy").onclick = async () => { const t = liste().buy.map(x => `- ${ING[x.k].n} : ${achat(x)}`).join("\n"); let ok = 1;
   try { await navigator.clipboard.writeText(t); } catch { ok = 0; }
   $("copy").textContent = ok ? "Liste copiée" : "La copie a échoué"; setTimeout(() => { $("copy").textContent = "Copier la liste"; },2500); };
-addEventListener("error",e => { const i = e.target; if (i.dataset?.r) { if (!i.src.includes("?")) { i.src += "?direct"; return; } i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
+addEventListener("error",e => { const i = e.target; if (i.classList?.contains("pr")) { i.className = ""; i.src = vignette(i.dataset.v); return; } if (i.dataset?.r) { if (!i.src.includes("?")) { i.src += "?direct"; return; } i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
 addEventListener("hashchange",() => { draw(); scrollTo(0,0); });
 document.addEventListener("click",e => {
   const b = e.target.closest("button"); if (!b || !ready) return; if (saute && performance.now()-saute < 250 && b.closest(".sl")) return; const {o,s,p,f,h,k,v,j,e:et,t,q} = b.dataset;
