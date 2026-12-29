@@ -136,7 +136,7 @@ input[type=search],input[type=number],select{font:500 16px Figtree,system-ui,san
 .hrt[aria-pressed=true]{color:#e2553a}
 .sum{background:var(--mint);border-radius:26px;padding:16px 18px;margin-top:14px}.sum .t{display:flex;justify-content:space-between;align-items:center;gap:12px}#tot{display:block;font-size:38px;line-height:1}.sum .bar{background:var(--bg);height:10px;margin-top:14px}.sum p{margin-top:8px;font-size:15px}.sum button{background:var(--bg);border-radius:22px;padding:0 16px;flex:none}
 .lig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.lig button{background:var(--pale);border-radius:22px;font-size:15px;padding:0 6px}.lig [aria-pressed=true]{background:var(--act);color:var(--on)}
-#aide{margin-top:12px}
+#aide{margin-top:12px}.tri{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-top:12px;border-radius:24px;background:var(--mint);font-weight:500;font-size:16px}.tri b{font-weight:700}.tri select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.tri:focus-within{outline:3px solid var(--act);outline-offset:2px}#shop h2{gap:12px}#shop h2 small{flex:none}
 #shop section{padding-top:22px}#shop h2{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px}#shop h2 small{font:500 14px Figtree,system-ui,sans-serif;color:var(--soft)}
 .it{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
 .it label{flex:1;display:grid;grid-template-columns:30px 58px 1fr auto;align-items:center;gap:12px;padding:8px 0;min-height:62px;cursor:pointer;line-height:1.25;font-weight:600}.it label img{width:46px;justify-self:center}.it label .pr{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:14px;padding:3px}
@@ -201,7 +201,7 @@ html{overscroll-behavior-y:none}body{-webkit-touch-callout:none}
 <div id="deck"><div class="chips" id="dfl"></div><div class="scene"><div class="pile" id="pile"></div><button id="ret" aria-label="Revenir à la carte précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>
 <button class="big" id="compo">Composer ma semaine</button></div>
 <div id="tout"><div class="filt"><input type="search" id="q" placeholder="Chercher un plat ou un ingrédient" aria-label="Chercher un plat ou un ingrédient"><div class="chips" id="fl"></div></div><div class="grid" id="rl"></div></div></div>
-<div id="courses" hidden><div class="sum"><div class="t"><div><b id="tot"></b>à payer chez Carrefour</div><button id="copy">Copier la liste</button></div><div class="bar" aria-hidden="true"><i id="bar"></i></div><p id="eq"></p></div><div class="lig"><button id="masque" aria-pressed="false">Masquer les pris</button><button id="dispo" aria-pressed="false">J'ai déjà…</button></div><p class="box" id="aide" hidden>Touche « J'en ai » pour retirer un article de ta liste. Il ne compte plus dans le total.</p><div id="shop"></div></div>
+<div id="courses" hidden><div class="sum"><div class="t"><div><b id="tot"></b>à payer chez Carrefour</div><button id="copy">Copier la liste</button></div><div class="bar" aria-hidden="true"><i id="bar"></i></div><p id="eq"></p></div><label class="tri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Trier par : <b id="tri-n">Rayon</b></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="p-tri" aria-label="Trier la liste"><option value="rayon">Rayon</option><option value="jour">Jour de la semaine</option><option value="recette">Recette</option><option value="prix">Prix, du plus cher au moins cher</option></select></label><div class="lig"><button id="masque" aria-pressed="false">Masquer les pris</button><button id="dispo" aria-pressed="false">J'ai déjà…</button></div><p class="box" id="aide" hidden>Touche « J'en ai » pour retirer un article de ta liste. Il ne compte plus dans le total.</p><div id="shop"></div></div>
 <footer id="pied">Les calories et les protéines sont des estimations. Prix en Drive chez Carrefour, relevés le <span id="releve"></span>. Ils peuvent changer, et différer un peu en rayon. Photos des plats : TheMealDB et Unsplash. Photos des produits : Open Food Facts (CC BY-SA) et TheMealDB.</footer></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="head"><h2 id="dt"></h2><button class="ic" id="close" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="body" id="db"></div></dialog>
 <nav aria-label="Écrans"><div><a href="#menu" id="n-m"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Menu</a><a href="#trier" id="n-t"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="3"/><path d="M5 7.500 3.500 8a2 2 0 0 0-1 2.500l3 8.500M11.500 12l2 2 3.500-4"/></svg>Trier<span id="nb"></span></a><a href="#recettes" id="n-r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.5 2.5 0 0 1-5 0V3M4.5 12.5V21M21 14h-4c-1-5 0-9 4-11v18" transform="translate(.5)"/></svg>Recettes</a><a href="#courses" id="n-c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7ZM8 9l3-6M16 9l-3-6"/></svg>Courses</a></div></nav>
@@ -216,7 +216,7 @@ const jour = (s,n) => { const [y,m,d] = s.split("-").map(Number); return new Dat
 // La semaine commence le lundi en cours, ou le lundi suivant si on est samedi ou dimanche.
 const lundi = () => { const d = new Date(), w = (d.getDay()+6)%7; return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-w+(w>4?7:0))); };
 const copy = o => JSON.parse(JSON.stringify(o));
-let st = {start:lundi(),meals:generer({},rng(7)),excl:[],cart:{},home:[],fav:[],oui:[],non:[],deux:false,rythme:2,nuit:false,prof:null};
+let st = {start:lundi(),meals:generer({},rng(7)),excl:[],cart:{},home:[],fav:[],oui:[],non:[],deux:false,rythme:2,tri:"rayon",nuit:false,prof:null};
 let prev = null, ref = null, ready = false, timer, chain = Promise.resolve(), filtre = "tous", but = null; // but = repas à remplacer depuis la fenêtre
 
 const applique = () => { regle(st.prof); gouts(st.oui,st.non); document.documentElement.toggleAttribute("data-nuit",st.nuit); };
@@ -230,7 +230,7 @@ function valide(o) {
   const l = (a,D) => (Array.isArray(a) ? a : []).filter(k => Object.hasOwn(D,k)), cart = {};
   for (const k in ING) if (o.cart?.[k] > 0) cart[k] = +o.cart[k];
   const id = (x,m) => BY[x]?.m === m ? x : null;
-  return {start:o.start,meals:o.meals.map(x => ({b:id(x?.b,"b"),d:id(x?.d,"d")})),excl:l(o.excl,ING),cart,home:l(o.home,ING),fav:l(o.fav,BY),oui:l(o.oui,BY),non:l(o.non,BY),deux:o.rythme === 2 && o.deux === true,rythme:2,nuit:o.nuit === true,prof:profil(o.prof)};
+  return {start:o.start,meals:o.meals.map(x => ({b:id(x?.b,"b"),d:id(x?.d,"d")})),excl:l(o.excl,ING),cart,home:l(o.home,ING),fav:l(o.fav,BY),oui:l(o.oui,BY),non:l(o.non,BY),deux:o.rythme === 2 && o.deux === true,rythme:2,tri:TRIS[o.tri] ? o.tri : "rayon",nuit:o.nuit === true,prof:profil(o.prof)};
 }
 const plate = (id,l = "lazy") => `<img class="ph" src="photos/${PHOTO[id]}.webp" data-r="${id}" width="640" height="640" loading="${l}" decoding="async" draggable="false" alt="">`, vig = k => `<img src="${vignette(k)}" width="42" alt="">`,
   produit = k => PRODUIT.has(k) ? `<img class="pr" src="produits/${k}.webp" data-v="${k}" width="58" height="58" loading="lazy" alt="">` : vig(k);
@@ -238,6 +238,7 @@ const coeur = id => { const on = st.fav.includes(id); return `<button class="hrt
 const nomIng = (k,q) => q > 1 && ING[k].pl || ING[k].n;
 const gros = (k,q) => { const g = ING[k]; return g.u === "pc" ? `${q === .5 ? "½" : q} ${nomIng(k,q)}` : q >= 1000 ? `${String(q/1000).replace(".",",")} ${g.u === "g" ? "kg" : "l"}` : `${q} ${g.u}`; };
 let dj = null; const auj = () => { const n = Math.round((jour(iso(new Date()),0)-jour(st.start,0))/864e5); return n >= 0 && n < 7 ? n : -1; };
+const TRIS = {rayon:"Rayon",jour:"Jour de la semaine",recette:"Recette",prix:"Prix, du plus cher au moins cher"};
 const VUES = {"#courses":"c","#recettes":"r","#trier":"t"}, vue = () => VUES[location.hash] || "m";
 const fd = n => jour(st.start,n).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
 
@@ -309,13 +310,26 @@ function liste() { const L = courses(st.meals); return {L,buy:L.filter(x => !st.
 const RAYONS = ["Légumes","Fruits et fruits à coque","Viandes","Poissons","Œufs et produits laitiers","Légumes secs et tofu","Céréales et féculents","Épicerie"];
 const epices = () => [...new Set(st.meals.flatMap(x => [x.b,x.d]).flatMap(i => BY[i] ? BY[i].pl.replace(", facultatif","").split(", ") : []))].filter(x => x !== "rien").sort((a,b) => a.localeCompare(b,"fr"));
 let cache = false;
+function groupes(L) { // la liste rangée selon le tri choisi : titre, précision, produits
+  const T = st.tri, R = Object.fromEntries(L.map(x => [x.k,x]));
+  if (T === "prix") return L.length ? [{t:"Du plus cher au moins cher",G:[...L].sort((a,b) => b.c-a.c)}] : [];
+  if (T !== "jour" && T !== "recette") return RAYONS.map(f => ({t:f,G:L.filter(x => ING[x.k].f === f)})).filter(g => g.G.length);
+  const P = new Map(); // jour ou recette → quantités à cet endroit
+  st.meals.forEach((x,i) => { for (const m of ["b","d"]) { const id = x[m]; if (!id) continue; const c = T === "jour" ? i : id, g = P.get(c) || P.set(c,{J:[],m,Q:{},N:[]}).get(c); g.J.push(i); g.N.push(BY[id].n); for (const k in PO[id].i) g.Q[k] = (g.Q[k]||0)+PO[id].i[k]; } });
+  return [...P].map(([c,g]) => ({t:T === "jour" ? `${JOURS[c]} ${jour(st.start,c).getDate()}` : BY[c].n,q:T === "jour" ? g.N.join(", puis ") : `${NOM[g.m]} : ${g.J.map(i => JOURS[i].toLowerCase()).join(" et ")}`,
+    G:Object.keys(g.Q).filter(k => R[k]).map(k => ({...R[k],ici:g.Q[k]})).sort((a,b) => RAYONS.indexOf(ING[a.k].f)-RAYONS.indexOf(ING[b.k].f))})).filter(g => g.G.length);
+}
 function drawShop() {
   const {L,buy,home} = liste(), tot = buy.reduce((a,x) => a+x.c,0), ok = x => st.cart[x.k] >= x.n, n = buy.filter(x => !ok(x)).length;
   $("tot").textContent = eur(tot);
   $("bar").style.width = (buy.length ? (buy.length-n)/buy.length*100 : 100)+"%";
   $("eq").textContent = !L.length ? "Aucun repas prévu." : n ? `Il reste ${n} ${pl("article",n)} à prendre sur ${buy.length}.` : "Tout est dans le panier.";
-  const ligne = x => `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}" ${ok(x) ? "checked" : ""}>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>${achat(x)}${x.pack && sert(x.k) > 1 ? `, pour ${sert(x.k)} repas` : ""}${ING[x.k].b ? "<br>"+ING[x.k].b : ""}</small></span><b>${ING[x.k].est ? "≈ " : ""}${eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${ING[x.k].n}">J'en ai</button></div>`;
-  $("shop").innerHTML = RAYONS.map(f => { const G = buy.filter(x => ING[x.k].f === f), p = G.filter(ok).length; return G.length ? `<section><h2>${f}<small>${p === G.length ? "Tout est pris" : p+" sur "+G.length}</small></h2>${G.filter(x => !cache || !ok(x)).map(ligne).join("")}${f === "Viandes" || G.some(x => x.k === "saumon") ? `<p class="note" style="margin-top:10px">En rentrant, congèle ce que tu ne cuisines pas dans les 2 jours. Sors-le la veille au réfrigérateur.</p>` : ""}</section>` : ""; }).join("")
+  const T = st.tri, vus = new Set(), frais = `<p class="note" style="margin-top:10px">En rentrant, congèle ce que tu ne cuisines pas dans les 2 jours. Sors-le la veille au réfrigérateur.</p>`, cru = x => ING[x.k].f === "Viandes" || x.k === "saumon";
+  // Par jour ou par recette, un produit partagé apparaît partout où il sert, mais son prix n'est compté qu'une fois.
+  const ligne = (x,g) => { const re = vus.has(x.k), I = ING[x.k]; vus.add(x.k); return cache && ok(x) ? "" : `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}${re ? "-"+g : ""}" data-c="${x.k}" ${ok(x) ? "checked" : ""}>${produit(x.k)}<span>${maj(I.n)}<small>${re ? `Il en faut ${gros(x.k,x.ici)}, déjà compté plus haut` : `${achat(x)}${x.pack && sert(x.k) > 1 ? `, pour ${sert(x.k)}&nbsp;repas` : ""}${I.b ? "<br>"+I.b : ""}`}</small></span><b>${re ? "" : (I.est ? "≈ " : "")+eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${I.n}">J'en ai</button></div>`; };
+  $("p-tri").value = T; $("tri-n").textContent = TRIS[T].split(",")[0].split(" ")[0];
+  $("shop").innerHTML = groupes(buy).map(({t,q,G},g) => { const p = G.filter(ok).length; return `<section><h2><span>${t}</span><small>${p === G.length ? "Tout est pris" : p+" sur "+G.length}</small></h2>${q ? `<p class="note" style="margin:0">${q}</p>` : ""}${G.map(x => ligne(x,g)).join("")}${T === "rayon" && G.some(cru) ? frais : ""}</section>`; }).join("")
+    +(T !== "rayon" && buy.some(cru) ? frais.replace("congèle ce","congèle la viande et le saumon frais") .replace("Sors-le","Sors-les") : "")
     +(home.length ? `<section><h2>Déjà chez toi</h2>${home.map(x => `<div class="it h"><label>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>Vérifie qu'il t'en reste ${gros(x.k,x.q)}</small></span></label><button data-h="${x.k}">À acheter</button></div>`).join("")}</section>` : "")
     +(epices().length ? `<section><h2>À vérifier dans le placard</h2><p class="note">${epices().join(", ")}. Non compté dans le total.</p></section>` : "")
     +`<p class="note" style="margin-top:18px">Le signe ≈ marque un produit vendu à la pièce ou au poids : le prix est réel, mais le poids est estimé.</p>`;
@@ -399,13 +413,14 @@ $("db").onchange = e => { const id = e.target.id;
   else if (id === "p-nuit") { st.nuit = e.target.value === "1"; applique(); save(); }
   else if (id === "p-deux") change(() => { st.deux = e.target.value === "1"; nouvelle(); },"Rythme changé, nouvelle semaine générée");
   else if (id.startsWith("p-")) { const p = profil(Object.fromEntries(["sexe","age","taille","poids","act"].map(k => [k,$("p-"+k).value]))); if (p) change(() => { st.prof = p; applique(); repare(); },"Portions ajustées"); res(); } };
-$("shop").onchange = e => { const k = e.target.id.slice(2); if (!ready) return draw(); if (e.target.checked) st.cart[k] = courses(st.meals).find(x => x.k === k).n; else delete st.cart[k]; draw(); $("c-"+k)?.focus({preventScroll:true}); save(); };
+$("p-tri").onchange = e => { st.tri = e.target.value; drawShop(); save(); };
+$("shop").onchange = e => { const k = e.target.dataset.c, id = e.target.id; if (!ready) return draw(); if (e.target.checked) st.cart[k] = courses(st.meals).find(x => x.k === k).n; else delete st.cart[k]; draw(); $(id)?.focus({preventScroll:true}); save(); };
 $("q").oninput = drawRecs;
 { let x0, y0; $("day").addEventListener("touchstart",e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; },{passive:true}); // glisser = changer de jour
   $("day").addEventListener("touchend",e => { const dx = e.changedTouches[0].clientX-x0, dy = e.changedTouches[0].clientY-y0; if (Math.abs(dx) > 60 && Math.abs(dx) > 2*Math.abs(dy)) { dj = Math.max(0,Math.min(6,dj+(dx < 0 ? 1 : -1))); draw(); } },{passive:true}); }
 $("dispo").onclick = () => { const on = $("shop").classList.toggle("ai"); $("dispo").setAttribute("aria-pressed",on); $("dispo").textContent = on ? "Terminé" : "J'ai déjà…"; $("aide").hidden = !on; };
 $("masque").onclick = () => { cache = !cache; $("masque").setAttribute("aria-pressed",cache); drawShop(); };
-$("copy").onclick = async () => { const t = liste().buy.map(x => `- ${ING[x.k].n} : ${achat(x)}`).join("\n"); let ok = 1;
+$("copy").onclick = async () => { const vu = new Set(), t = groupes(liste().buy).flatMap(g => g.G).filter(x => !vu.has(x.k) && vu.add(x.k)).map(x => `- ${ING[x.k].n} : ${achat(x)}`).join("\n"); let ok = 1;
   try { await navigator.clipboard.writeText(t); } catch { ok = 0; }
   $("copy").textContent = ok ? "Liste copiée" : "La copie a échoué"; setTimeout(() => { $("copy").textContent = "Copier la liste"; },2500); };
 addEventListener("error",e => { const i = e.target; if (i.classList?.contains("pr")) { i.className = ""; i.src = vignette(i.dataset.v); return; } if (i.dataset?.r) { if (!i.src.includes("?")) { i.src += "?direct"; return; } i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
