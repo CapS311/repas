@@ -176,7 +176,7 @@ nav a[aria-current]{color:var(--ink)}nav a[aria-current] svg{background:var(--ac
 .vote{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.vote button{border-radius:24px;background:var(--pale);min-height:48px}.vote [data-q=oui][aria-pressed=true]{background:var(--act);color:var(--on)}.vote [data-q=non][aria-pressed=true]{background:var(--no);color:var(--noink)}
 #toast{position:fixed;left:12px;right:12px;bottom:88px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);border-radius:18px;padding:6px 6px 6px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}#toast button{flex:none;padding:0 14px;text-decoration:underline}
 footer{padding-top:28px;color:var(--soft);font-size:14px}
-button:active{filter:brightness(.96)}
+button:active{filter:brightness(.96)}.matin,.soir,.tile{cursor:pointer}@media(hover:none){.sl{cursor:pointer}}
 @media(min-width:900px){
  body{padding-left:212px}.wrap{max-width:1080px;padding-inline:36px}header{padding-top:28px!important}h1{font-size:40px}main{padding-bottom:48px}
  nav{inset:0 auto 0 0;width:212px;border:0;border-right:1px solid var(--line);padding:34px 14px}nav div{flex-direction:column;gap:6px}
@@ -411,12 +411,14 @@ $("copy").onclick = async () => { const t = liste().buy.map(x => `- ${ING[x.k].n
 addEventListener("error",e => { const i = e.target; if (i.classList?.contains("pr")) { i.className = ""; i.src = vignette(i.dataset.v); return; } if (i.dataset?.r) { if (!i.src.includes("?")) { i.src += "?direct"; return; } i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
 addEventListener("hashchange",() => { draw(); scrollTo(0,0); });
 document.addEventListener("click",e => {
-  const b = e.target.closest("button"); if (!b || !ready) return; if (saute && performance.now()-saute < 250 && b.closest(".sl")) return; const {o,s,p,f,h,k,v,j,e:et,t,q} = b.dataset;
+  // toute la carte ouvre la recette, photo comprise : Safari n'étend pas toujours le bouton du titre à la photo
+  const b = e.target.closest("button") || e.target.closest(".matin,.soir,.tile,.sl")?.querySelector(".go,.nom"); if (!b || !ready) return; if (saute && performance.now()-saute < 250 && b.closest(".sl")) return; const {o,s,p,f,h,k,v,j,e:et,t,q} = b.dataset;
   if (b.id === "go-ex") exclure();
   else if (b.id === "exp") { const t = "repas:"+btoa(JSON.stringify(st)), fin = m => { $("imp-r").textContent = m; }; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => fin("Tes choix sont copiés."),() => { $("imp").value = t; $("imp").select(); fin("La copie automatique a échoué. Copie le code affiché dans le champ."); }); }
   else if (b.id === "imp-ok") { let v = null; try { v = valide(JSON.parse(atob($("imp").value.trim().replace(/^repas:/,"")))); } catch {} if (v) { $("dlg").close(); dj = null; change(() => { st = v; applique(); st.meals = st.deux ? st.meals : varie(st.meals,st); },"Tes choix sont repris"); } else $("imp-r").textContent = "Ce code n'est pas complet. Copie-le à nouveau depuis l'autre appareil."; }
   else if (q) { const id = b.dataset.id, deja = st[q].includes(id); vote(id,deja ? "" : q); passe = passe.filter(x => x !== id); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed",st[x.dataset.q].includes(id))); draw(); }
   else if (et) b.setAttribute("aria-pressed",b.getAttribute("aria-pressed") !== "true");
+  else if (j && b.closest("#plan") && e.target.tagName === "IMG") recette(st.meals[+j].d,j+"d");
   else if (j) { dj = +j; draw(); if (b.closest("#plan")) scrollTo({top:0}); else document.querySelector(`#days [data-j="${j}"]`).focus({preventScroll:true}); }
   else if (o) recette(st.meals[+o[0]][o[1]],o); else if (v) recette(v); else if (s) choix(s);
   else if (p) { const id = p.slice(2); $("dlg").close(); change(() => pose(+p[0],p[1],id),`Au menu : ${BY[id].n}`); }
