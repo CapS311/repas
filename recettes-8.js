@@ -392,12 +392,36 @@ const REC = [
  {id:"d-tofucoco",m:"d",n:"Curry de tofu, patate douce et pois chiches",t:30,i:{tofu:130,patate:200,pois:100,coco:70,epinards:80,riz:40,huile:5},pl:"curry, ail, sel",
   s:["Lance la cuisson du riz selon le paquet.", "Fais dorer le tofu en dés dans l'huile, 8 minutes, puis réserve-le.", "Cuis la patate douce avec le curry, le lait de coco et un verre d'eau, 12 minutes.", "Ajoute les pois chiches, les épinards et le tofu, 6 minutes."]},
  {id:"d-frittata",m:"d",nb:1,n:"Frittata de courgettes et feta",t:25,i:{oeuf:4,courgette:200,feta:40,pain:80,oignon:40,huile:8},pl:"menthe, poivre",
-  s:["Fais dorer l'oignon et la courgette en rondelles dans l'huile, 8 minutes.", "Verse les œufs battus et émiette la feta.", "Couvre et cuis 8 minutes à feu doux.", "Sers avec le pain."]}
+  s:["Fais dorer l'oignon et la courgette en rondelles dans l'huile, 8 minutes.", "Verse les œufs battus et émiette la feta.", "Couvre et cuis 8 minutes à feu doux.", "Sers avec le pain."]},
+ // Soirs pressés : 10 minutes au plus.
+ {"id": "d-v-omelette", "m": "d", "n": "Omelette jambon, fromage et maïs", "t": 8, "i": {"oeuf": 3, "jambon": 45, "emmental": 20, "mais": 80, "pain": 80, "huile": 5}, "pl": "sel, poivre", "nb": 1, "s": ["Bats les œufs avec du poivre. Coupe le jambon en lanières et égoutte le maïs.", "Chauffe l'huile à feu moyen dans une poêle, puis verse les œufs.", "Ajoute le jambon, le maïs et le fromage. Laisse cuire 4 minutes, jusqu'à ce que les œufs soient bien pris.", "Plie l'omelette et sers-la avec le pain."]},
+ {"id": "d-v-wrapthon", "m": "d", "n": "Wraps au thon, maïs et carotte", "t": 8, "i": {"tortilla": 124, "thon": 130, "mais": 80, "carotte": 80, "fblanc": 60}, "pl": "moutarde, sel, poivre", "nb": 1, "s": ["Égoutte le thon et le maïs, puis râpe la carotte.", "Mélange-les avec le fromage blanc, un peu de moutarde et du poivre.", "Réchauffe les galettes 1 minute à la poêle.", "Garnis-les et roule-les bien serré."]},
+ {"id": "d-v-couscousfeta", "m": "d", "n": "Semoule minute, pois chiches et feta", "t": 10, "i": {"semoule": 80, "pois": 132, "feta": 60, "poivron": 100, "huile": 8}, "pl": "cumin, sel, poivre", "nb": 1, "s": ["Verse la même quantité d'eau bouillante que de semoule dessus. Couvre 5 minutes.", "Coupe le poivron en petits dés et rince les pois chiches.", "Fais-les sauter dans l'huile avec le cumin 4 minutes à feu vif.", "Égrène la semoule, mélange le tout et émiette la feta."]},
+ {"id": "d-v-croque", "m": "d", "n": "Croque jambon-fromage à la poêle et carottes râpées", "t": 10, "i": {"pain": 110, "jambon": 85, "emmental": 40, "carotte": 120, "huile": 5}, "pl": "moutarde, vinaigre, poivre", "nb": 1, "s": ["Tartine le pain d'un peu de moutarde. Ajoute le jambon et le fromage, puis referme.", "Fais dorer à la poêle à feu moyen 3 minutes par face, avec un couvercle pour que le fromage fonde.", "Râpe les carottes et assaisonne-les avec l'huile et un peu de vinaigre."]},
+ {"id": "d-v-quesarapide", "m": "d", "n": "Quesadillas express haricots rouges et maïs", "t": 10, "i": {"tortilla": 124, "rouges": 125, "emmental": 45, "mais": 60}, "pl": "cumin ou paprika", "nb": 1, "s": ["Rince les haricots, écrase-les à la fourchette avec les épices.", "Étale-les sur une galette avec le maïs et le fromage. Couvre avec l'autre galette.", "Fais dorer à la poêle à feu moyen 3 minutes par face.", "Coupe en quatre et sers aussitôt."]},
+ {"id": "d-v-nouillesoeuf", "m": "d", "n": "Nouilles sautées aux œufs et petits pois", "t": 10, "i": {"nouilles": 80, "oeuf": 2, "ppois": 120, "oignon": 40, "huile": 8}, "pl": "sauce soja", "nb": 1, "s": ["Fais cuire les nouilles et les petits pois ensemble 4 minutes dans l'eau bouillante, puis égoutte.", "Fais revenir l'oignon émincé dans l'huile 2 minutes à feu vif.", "Verse les œufs battus et remue 2 minutes, jusqu'à ce qu'ils soient bien pris.", "Ajoute les nouilles, les petits pois et un peu de sauce soja. Mélange 1 minute."]},
+ {"id": "d-v-knacks", "m": "d", "n": "Knacks de poulet, semoule et petits pois", "t": 10, "i": {"saucisse": 105, "semoule": 80, "ppois": 150, "huile": 5}, "pl": "moutarde, sel", "nb": 1, "s": ["Plonge les petits pois dans l'eau bouillante 5 minutes.", "Verse la même quantité d'eau bouillante que de semoule dessus. Couvre 5 minutes, puis ajoute l'huile.", "Fais dorer les saucisses à la poêle 5 minutes, en les retournant, jusqu'à ce qu'elles soient bien chaudes.", "Sers avec un peu de moutarde."]},
+ {"id": "d-v-semoulesardine", "m": "d", "n": "Semoule froide aux sardines et carottes", "t": 10, "i": {"semoule": 80, "sardine": 95, "carotte": 100, "citron": 0.5}, "pl": "cumin, sel, poivre", "nb": 1, "s": ["Verse la même quantité d'eau bouillante que de semoule dessus. Couvre 5 minutes.", "Râpe la carotte et égoutte les sardines.", "Égrène la semoule, puis mélange-la avec la carotte, le jus de citron et le cumin.", "Pose les sardines dessus."]},
+ {"id": "d-v-crevrapide", "m": "d", "n": "Nouilles minute aux crevettes et brocoli", "t": 10, "i": {"nouilles": 80, "crevettes": 140, "brocoli": 150, "huile": 8}, "pl": "sauce soja, ail", "nb": 1, "s": ["Fais cuire les nouilles et le brocoli ensemble 5 minutes dans l'eau bouillante, puis égoutte.", "Fais sauter les crevettes surgelées dans l'huile 4 minutes à feu vif, jusqu'à ce qu'elles soient bien chaudes.", "Ajoute les nouilles, le brocoli et un peu de sauce soja. Mélange 1 minute."]},
+ {"id": "d-v-quinoamaq", "m": "d", "n": "Quinoa express au maquereau et maïs", "t": 10, "i": {"quinoa": 80, "maquereau": 98, "mais": 80, "poivron": 80, "huile": 5}, "pl": "vinaigre, poivre", "nb": 1, "s": ["Fais cuire le quinoa 5 minutes, ou le temps écrit sur le paquet, puis égoutte.", "Coupe le poivron en petits dés. Égoutte le maïs et le maquereau.", "Mélange le tout avec l'huile et un peu de vinaigre."]},
+ {"id": "d-v-gnocchijambon", "m": "d", "n": "Gnocchis poêlés, jambon et épinards", "t": 10, "i": {"gnocchi": 250, "jambon": 85, "epinards": 150, "emmental": 15, "huile": 8}, "pl": "poivre, muscade", "nb": 1, "s": ["Fais dorer les gnocchis dans l'huile 6 minutes à feu moyen-vif.", "Pendant ce temps, réchauffe les épinards 5 minutes au micro-ondes, puis égoutte-les.", "Ajoute les épinards et le jambon en lanières. Mélange 2 minutes.", "Parsème de fromage et sers."]}
 ];
 const RELEVE = "2026-12-28"; // prix Carrefour, en Drive
-const CAP = {b:2,d:5}, SEMAINE = 49, GARDE = Object.keys(ING).filter(k => ING[k].long);
-const BY = Object.fromEntries(REC.map(r => [r.id,r]));
-for (const r of REC) {
+// Emplacements d'une journée : b matin, m midi, d soir, c collation. Le midi utilise les mêmes recettes que le soir.
+const CASES = ["b","m","d"], TOUT = ["b","m","d","c"], TYPE = {b:"b",m:"d",d:"d",c:"c"}, CAP0 = {b:2,m:5,d:5};
+let CAP = {...CAP0}, ACTIF = {b:true,m:false,d:true}, SEMAINE = 49, STOCK = {}, AISE = 1;
+const actives = () => CASES.filter(c => ACTIF[c]), prixMax = t => { const L = CASES.filter(c => TYPE[c] === t), A = L.filter(c => ACTIF[c]); return Math.max(...(A.length ? A : L).map(c => CAP[c])); };
+function mode(repas,cap,stock = {}) { // repas actifs, prix maximum de chacun, contenu du placard
+  ACTIF = {...repas}; CAP = {...cap}; STOCK = stock; const A = actives(); SEMAINE = Math.round(A.reduce((a,c) => a+CAP[c],0)*700)/100;
+  AISE = Math.min(1,A.reduce((a,c) => a+CAP0[c],0)*7/(SEMAINE || 1)); // budget plus large : le prix pèse moins dans le choix
+}
+const COL = [ // collations sans cuisson, pour compléter les protéines de la journée
+  {id:"c-skyr",n:"Skyr et banane",i:{skyr:200,banane:1}},{id:"c-fblanc",n:"Fromage blanc et amandes",i:{fblanc:250,amandes:20}},{id:"c-oeufs",n:"2 œufs durs et du pain",i:{oeuf:2,pain:40},t:10},
+  {id:"c-cacahuete",n:"Tartine au beurre de cacahuète et lait",i:{pain:60,cacahuete:20,lait:250}},{id:"c-jambon",n:"Pain et jambon blanc",i:{pain:60,jambon:85}},{id:"c-cottage",n:"Cottage cheese et pomme",i:{cottage:180,pomme:1}},{id:"c-avoine",n:"Skyr, flocons d'avoine et miel",i:{skyr:250,avoine:40,miel:10}},{id:"c-thon",n:"Tartine au thon",i:{thon:65,pain:60}}];
+const GARDE = Object.keys(ING).filter(k => ING[k].long);
+for (const c of COL) { c.m = "c"; c.t ??= 3; c.pl = "rien"; c.s = []; }
+const BY = Object.fromEntries([...REC,...COL].map(r => [r.id,r]));
+for (const r of [...REC,...COL]) {
   const has = (...a) => a.some(k => r.i[k]);
   r.legume = has("lentilles","corail","pois","rouges","hblancs"); r.gras = has("saumon","sardine","maquereau");
   r.poisson = r.gras || has("colin","thon","crevettes","cabillaud"); r.rouge = has("boeuf"); r.viande = has("poulet","cuisse","dinde","boeuf","porc","jambon","saucisse");
@@ -410,7 +434,7 @@ function besoins(p) {
   if (!p) return {k:2600,p:120};
   const m = 10*p.poids+6.25*p.taille-5*p.age+(p.sexe === "f" ? -161 : 5);
   const sport = p.act > 1.2;
-  return {k:Math.round((m*p.act+(sport ? 300 : 0))/50)*50,p:Math.round((sport ? 1.8 : 1.4)*p.poids)};
+  return {k:Math.round((m*p.act+(sport ? 300 : 0)+(p.adj || 0))/50)*50,p:Math.round((sport ? 1.8 : 1.4)*p.poids)};
 }
 const PART = {b:{k:.25,p:.25},d:{k:.35,p:.33}}; // le reste : midi et collation
 const MAX = {riz:130,pates:140,semoule:130,boulgour:130,nouilles:130,quinoa:120,sarrasin:165,bun:160,gnocchi:350,tortilla:186,pain:165,avoine:110,pdt:450,patate:400,huile:20,noix:35,amandes:35,cacahuete:45,miel:25}; // énergie, par portion
@@ -418,19 +442,19 @@ const UNITE = {tortilla:62,sarrasin:55,bun:80}; // vendus à la pièce
 const FIXE = ["avocat","thon","sardine","maquereau","citron","oignon","choco","coco","creme"], PROT = ["Viandes","Poissons","Œufs et produits laitiers","Légumes secs et tofu"];
 const somme = i => { let c = 0, p = 0, k = 0; for (const x in i) { const g = ING[x], q = i[x]; c += g.p*(g.u === "pc" ? q : q/1000); p += g.pr*(g.u === "pc" ? q : q/100); k += g.k*(g.u === "pc" ? q : q/100); } return {c:Math.round(c*100)/100,p:Math.round(p),k:Math.round(k/10)*10}; };
 function ajuste(r,B) { // cherche les quantités les plus proches des besoins, sans dépasser le prix maximum
-  const K = B.k*PART[r.m].k, P = B.p*PART[r.m].p; let best, bs = 1e9;
+  const K = B.k*PART[r.m].k, P = B.p*PART[r.m].p, max = prixMax(r.m); let best, bs = 1e9;
   for (let y = .8; y < 1.45; y += .1) for (let x = .6; x < 2.9; x += .1) {
     const i = {};
     for (const n in r.i) { const g = ING[n], q = r.i[n];
       let v = FIXE.includes(n) ? q : MAX[n] ? Math.min(q*x,Math.max(q,MAX[n])) : PROT.includes(g.f) ? q*y : q;
       if (!FIXE.includes(n)) v = g.u === "pc" ? Math.max(1,Math.round(v)) : UNITE[n] ? Math.max(1,Math.round(v/UNITE[n]))*UNITE[n] :  Math.max(5,Math.round(v/5)*5); i[n] = v; }
-    const s = somme(i), e = Math.abs(s.k-K)/K + 1.5*Math.max(0,P-s.p)/P + .4*Math.max(0,s.p-P*1.15)/P + (s.c > CAP[r.m] ? 5+s.c : 0) + Math.abs(y-1)*.05;
+    const s = somme(i), e = Math.abs(s.k-K)/K + 1.5*Math.max(0,P-s.p)/P + .4*Math.max(0,s.p-P*1.15)/P + (s.c > max ? 5+s.c : 0) + Math.abs(y-1)*.05;
     if (e < bs) { bs = e; best = {i,...s}; }
   }
   return best;
 }
 let PO = {}, BES; // portions par recette
-function regle(prof) { BES = besoins(prof); PO = Object.fromEntries(REC.map(r => [r.id,ajuste(r,BES)])); }
+function regle(prof) { BES = besoins(prof); PO = Object.fromEntries([...REC.map(r => [r.id,ajuste(r,BES)]),...COL.map(r => [r.id,{i:r.i,...somme(r.i)}])]); }
 regle(null);
 let NON = new Set(), OUI = new Set(), GOUT = {};
 function gouts(oui = [],non = []) { // apprend les ingrédients aimés à partir des recettes validées et refusées
@@ -439,48 +463,51 @@ function gouts(oui = [],non = []) { // apprend les ingrédients aimés à partir
   for (const k in T) GOUT[k] = T[k][0]/(T[k][1]+2);
 }
 const affinite = r => { const L = Object.keys(r.i).filter(k => GOUT[k] !== undefined); return L.length ? L.reduce((a,k) => a+GOUT[k],0)/L.length : 0; };
-const pool = (m,excl) => possibles(m,excl).filter(r => !NON.has(r.id)), possibles = (m,excl) => REC.filter(r => r.m === m && PO[r.id].c <= CAP[m] && !Object.keys(r.i).some(k => excl.includes(k)));
+const pool = (m,excl) => possibles(m,excl).filter(r => !NON.has(r.id)), possibles = (m,excl) => REC.filter(r => r.m === TYPE[m] && PO[r.id].c <= CAP[m] && !Object.keys(r.i).some(k => excl.includes(k)));
 function rng(s) { return () => { s = (s*1664525+1013904223) >>> 0; return s/4294967296; }; }
 const melange = (a,rnd) => { a = [...a]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 // Deux dîners identiques de suite (lundi-mardi, mercredi-jeudi, vendredi-samedi) = cuisinés en une fois.
 const reste = (meals,i) => i%2 === 1 && !!meals[i].d && meals[i].d === meals[i-1].d;
 const double = (meals,i) => i%2 === 0 && i < 6 && !!meals[i].d && meals[i].d === meals[i+1].d;
 function bilan(meals) {
-  const I = meals.flatMap(x => [x.b,x.d]).filter(i => BY[i]), n = f => I.filter(i => BY[i][f]).length, t = f => I.reduce((a,i) => a+PO[i][f],0);
+  const I = meals.flatMap(x => TOUT.map(c => x[c])).filter(i => BY[i]), n = f => I.filter(i => BY[i][f]).length, t = f => I.reduce((a,i) => a+PO[i][f],0);
   return {cout:t("c"),prot:t("p")/7,kcal:t("k")/7,legume:n("legume"),poisson:n("poisson"),gras:n("gras"),rouge:n("rouge")};
 }
-function courses(meals) { // k, q = quantité utilisée, n = nombre à acheter, a = quantité achetée, c = prix à payer
+function courses(meals,stock = STOCK) { // k, q = quantité utilisée, n = nombre à acheter, a = quantité achetée, c = prix à payer
   const Q = {};
-  for (const x of meals) for (const m of ["b","d"]) { const i = PO[x[m]]?.i; for (const k in i) Q[k] = (Q[k]||0)+i[k]; }
+  for (const x of meals) for (const m of TOUT) { const i = PO[x[m]]?.i; for (const k in i) Q[k] = (Q[k]||0)+i[k]; }
+  if (stock) for (const k in Q) { Q[k] -= stock[k] || 0; if (Q[k] < (ING[k].u === "pc" ? .25 : 3)) delete Q[k]; } // ce qui est déjà au placard ne s'achète pas
   return Object.entries(Q).map(([k,q]) => { const g = ING[k], t = g.w ? g.w[0] : g.u === "pc" ? 1 : 50, n = Math.ceil(q/t-1e-9), a = n*t;
     return {k,q,n,a,pack:g.w?.[1],c:Math.round(g.p*(g.u === "pc" ? a : a/1000)*100)/100}; });
 }
 function note(meals,fav = [],deux = false) { // plus bas = mieux
   const b = bilan(meals); let s = Math.max(0,2-b.legume)*50+Math.max(0,2-b.poisson)*50+(b.gras ? 0 : 50)+Math.max(0,b.poisson-4)*12+Math.max(0,b.rouge-2)*30;
   const vus = new Set();
-  meals.forEach((x,i) => { const d = BY[x.d], e = i && BY[meals[i-1].d];
+  meals.forEach((x,i) => { const d = BY[x.d], e = i && BY[meals[i-1].d], l = BY[x.m];
+    if (l) { if (vus.has(x.m)) s += 200; vus.add(x.m); if (d && l.base === d.base) s += 8; if (e && l.base === e.base) s += 4; if (i < 5) s += Math.max(0,l.t-25)*.2; }
     if (d && e && d !== e && d.base === e.base) s += 8; if (d && i < 5 && !(deux && reste(meals,i))) s += Math.max(0,d.t-30)*.2; // plus rapide en semaine
     if (i && x.b && x.b === meals[i-1].b) s += 12;
     if (x.d && !(deux && reste(meals,i))) { if (vus.has(x.d)) s += deux ? 40 : 200; vus.add(x.d); }
-    for (const r of [x.b,x.d]) { if (fav.includes(r)) s -= 5; if (r && !OUI.has(r)) s += (OUI.size ? 9 : 0)-6*affinite(BY[r]); } });
+    for (const r of [x.b,x.m,x.d]) { if (fav.includes(r)) s -= 5; if (r && !OUI.has(r)) s += (OUI.size ? 9 : 0)-6*affinite(BY[r]); } });
   const L = courses(meals); s += Math.max(0,L.reduce((a,x) => a+x.c,0)-SEMAINE+1)*8; // reste sous le budget en caisse
-  return s+L.reduce((a,x) => a+(ING[x.k].long ? .7 : 1.2)*x.c,0); // limite les paquets entamés
+  for (const k in STOCK) if (!ING[k]?.long) { const g = ING[k], q = STOCK[k]-meals.reduce((a,x) => a+TOUT.reduce((b,c) => b+(PO[x[c]]?.i[k] || 0),0),0); if (q > 0) s += q*g.p/(g.u === "pc" ? 1 : 1000); } // finir le frais du placard
+  return s+L.reduce((a,x) => a+(ING[x.k].long ? .7 : 1.2)*AISE*x.c,0); // limite les paquets entamés
 }
 // Évite de reproposer les plats de la semaine d'avant, sauf s'il ne reste plus assez de choix.
-const neuf = (T,avant = []) => { const N = T.filter(r => !avant.includes(r.id)); return N.length >= 14 ? N : T; };
+const neuf = (T,avant = []) => { const N = T.filter(r => !avant.includes(r.id)); return N.length >= (ACTIF.m && ACTIF.d ? 24 : 14) ? N : T; };
 // Remplace un repas à la fois tant que la semaine s'améliore : c'est ce qui fait partager les paquets entre plusieurs plats.
 function affine(meals,places,{excl = [],fav = [],deux = false,avant = []} = {},rnd = Math.random) {
   const m = meals.map(x => ({...x})); let s = note(m,fav,deux);
-  const P = {}; for (const k of ["b","d"]) { const T = pool(k,excl), o = T.filter(r => OUI.has(r.id)); P[k] = [...melange(neuf(o,avant),rnd).slice(0,30),...melange(neuf(T.filter(r => !OUI.has(r.id)),avant),rnd).slice(0,40)]; }
+  const P = {}; for (const k of new Set(places.map(x => x[0]))) { const T = pool(k,excl), o = T.filter(r => OUI.has(r.id)); P[k] = [...melange(neuf(o,avant),rnd).slice(0,30),...melange(neuf(T.filter(r => !OUI.has(r.id)),avant),rnd).slice(0,40)]; }
   for (let tour = 0; tour < 3; tour++) { let mieux = false;
     for (const [k,...J] of melange(places,rnd)) { let garde = m[J[0]][k];
-      for (const r of P[k]) { if (J.length > 1 && k === "d" && r.nb) continue; for (const j of J) m[j][k] = r.id; const n = note(m,fav,deux); if (n < s-1e-6) { s = n; garde = r.id; mieux = true; } }
+      for (const r of P[k]) { if (J.length > 1 && k === "d" && r.nb) continue; if (r.id === garde) continue; for (const j of J) m[j][k] = r.id; const n = note(m,fav,deux); if (n < s-1e-6) { s = n; garde = r.id; mieux = true; } }
       for (const j of J) m[j][k] = garde; }
     if (!mieux) break; }
   return m;
 }
 function varie(meals,o,rnd) { // un plat différent chaque soir : garde le premier soir, change le second
-  const vus = new Set(), J = []; meals.forEach((x,i) => { if (x.d && vus.has(x.d)) J.push(["d",i]); vus.add(x.d); });
+  const vus = new Set(), J = []; meals.forEach((x,i) => { for (const c of ["m","d"]) { if (x[c] && vus.has(x[c])) J.push([c,i]); vus.add(x[c]); } });
   return J.length ? affine(meals,J,{...o,deux:false},rnd) : meals;
 }
 const caisse = m => courses(m).reduce((a,x) => a+x.c,0);
@@ -490,17 +517,17 @@ function generer(o = {},rnd = Math.random) { // jusqu'à 4 essais pour tenir dan
   return m;
 }
 function compose({excl = [],fav = [],deux = false,avant = []} = {},rnd = Math.random) {
-  const tire = k => { const T = pool(k,excl); return [...neuf(T.filter(r => OUI.has(r.id)),avant),...neuf(T.filter(r => !OUI.has(r.id)),avant)]; }, B0 = tire("b"), D0 = tire("d"); let best, bs = 1e9;
+  const tire = k => { const T = pool(k,excl); return [...neuf(T.filter(r => OUI.has(r.id)),avant),...neuf(T.filter(r => !OUI.has(r.id)),avant)]; }, B0 = ACTIF.b ? tire("b") : [], D0 = ACTIF.d ? tire("d") : [], M0 = ACTIF.m ? tire("m") : []; let best, bs = 1e9;
   const vivier = (P,n) => { const o = P.filter(r => OUI.has(r.id)); return o.length >= n ? o : o.concat(melange(P.filter(r => !OUI.has(r.id)),rnd).sort((a,b) => affinite(b)-affinite(a)).slice(0,Math.max(12,n))); };
   for (let t = 0; t < 300; t++) { // surtout des recettes validées, puis quelques essais plus larges pour garder l'équilibre
     const large = t%4 === 3, B = large ? B0 : vivier(B0,4), D = large ? D0 : vivier(D0,deux ? 5 : 8), R = D.filter(r => !r.nb);
     const b4 = melange(B,rnd).slice(0,4), b = [0,1,2,3,0,1,2].map(i => b4.length ? b4[i%b4.length].id : null); let d;
     if (deux) { const p = melange(R,rnd), s = melange(D,rnd).find(r => !p.slice(0,3).includes(r)) || D[0]; d = [0,0,1,1,2,2].map(i => p.length ? p[i%p.length].id : null).concat(s?.id ?? null); }
     else { const p = melange(D,rnd); d = b.map((_,i) => p.length ? p[i%p.length].id : null); }
-    const m = b.map((x,i) => ({b:x,d:d[i]})), s = note(m,fav,deux);
+    const p2 = ACTIF.m ? melange(M0.filter(r => !d.includes(r.id)),rnd) : [], m = b.map((x,i) => ({b:x,m:p2.length ? p2[i%p2.length].id : null,d:d[i]})), s = note(m,fav,deux);
     if (s < bs) { bs = s; best = m; }
   }
-  if (best.some(x => !x.b || !x.d)) return best;
-  return affine(best,[["b",0,4],["b",1,5],["b",2,6],["b",3],...(deux ? [["d",0,1],["d",2,3],["d",4,5],["d",6]] : best.map((_,i) => ["d",i]))],{excl,fav,deux,avant},rnd);
+  const P = c => best.every(x => x[c]);
+  return affine(best,[...(P("b") ? [["b",0,4],["b",1,5],["b",2,6],["b",3]] : []),...(P("m") ? best.map((_,i) => ["m",i]) : []),...(!P("d") ? [] : deux ? [["d",0,1],["d",2,3],["d",4,5],["d",6]] : best.map((_,i) => ["d",i]))],{excl,fav,deux,avant},rnd);
 }
-if (typeof module !== "undefined") module.exports = {gouts,affinite,ING,REC,BY,CAP,PO:() => PO,BES:() => BES,regle,pool,rng,bilan,generer,varie,note,courses,reste,double};
+if (typeof module !== "undefined") module.exports = {mode,actives,caisse,CASES,COL,SEM:() => SEMAINE,gouts,affinite,ING,REC,BY,CAP:() => CAP,PO:() => PO,BES:() => BES,regle,pool,rng,bilan,generer,varie,note,courses,reste,double};

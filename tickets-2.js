@@ -28,6 +28,13 @@ function prixUnite(k,l) {
   else { let s = t.g || w; if (!s) return null; if (EGOUTTE.includes(k) && w && s/w > .9 && s/w < 2.1) s = w; p = u/s*1000; }
   p = Math.round(p*1e4)/1e4; return p >= PRIX0[k]*.45 && p <= PRIX0[k]*2.2 ? p : null; // au-delà, la lecture est sans doute fausse
 }
+// Quantité achetée, pour remplir le placard.
+function quantite(k,l) {
+  const g = ING[k], w = g.w?.[0], t = taille(l.n), n = l.q || 1; if (!(l.p > 0)) return 0;
+  if (l.kg) { const q = l.p/l.kg*1000; return Math.round(g.u === "pc" ? q/(g.g || 100) : q); }
+  if (g.u === "pc") return n*(t.x || (t.g && g.g ? Math.max(1,Math.round(t.g/g.g)) : 0) || w || 1);
+  if (EGOUTTE.includes(k) && w && (!t.g || (t.g/w > .9 && t.g/w < 2.1))) return n*w; return n*(t.g || w || 0);
+}
 function prixTickets(T) { // le ticket le plus récent donne le prix ; les autres ingrédients gardent le prix relevé en Drive
   const R = {}; for (const t of [...T].sort((a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.id-b.id)) for (const l of t.l) if (l.k) { const p = prixUnite(l.k,l); if (p) R[l.k] = {p,d:t.d}; }
   for (const k in ING) ING[k].p = R[k]?.p ?? PRIX0[k]; return R;
@@ -76,4 +83,4 @@ async function lirePhotos(P,avance) {
 const base = () => new Promise((ok,non) => { const r = indexedDB.open("repas-tickets",1); r.onupgradeneeded = () => r.result.createObjectStore("photos"); r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
 async function photos(mode,f) { const d = await base(); try { return await new Promise((ok,non) => { const t = d.transaction("photos",mode), r = f(t.objectStore("photos")); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => non(t.error); }); } finally { d.close(); } }
 const gardePhotos = (id,L) => photos("readwrite",s => s.put(L,id)), prendPhotos = id => photos("readonly",s => s.get(id)), jettePhotos = id => photos("readwrite",s => s.delete(id));
-if (typeof module !== "undefined") module.exports = {lireTexte,quoi,prixUnite,prixTickets,taille};
+if (typeof module !== "undefined") module.exports = {quantite,lireTexte,quoi,prixUnite,prixTickets,taille};
