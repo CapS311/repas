@@ -216,6 +216,7 @@ html,body{touch-action:pan-x pan-y}
 .courbe{width:100%;height:auto;display:block;margin-top:14px;overflow:visible}.courbe text{font:500 12px Figtree,system-ui,sans-serif;fill:var(--soft)}.courbe .fin{font-weight:700;font-size:14px;fill:var(--ink)}.courbe [data-pt]{cursor:pointer}
 .pes{display:grid;grid-template-columns:1fr auto 44px;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}.pes button{width:44px;border-radius:50%}.pes svg{margin:auto}
 .need{display:grid;grid-template-columns:1fr 1.35fr}
+#jc{position:static;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:12px 0 2px}#jc .tt{font-size:15px;font-weight:600}
 </style></head><body>
 <header class="wrap"><div><h1 id="h1">Mes repas</h1><p id="dates"></p></div><div class="outils"><button class="ic" id="open-ex" aria-label="Aliments à bannir" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><i id="nex" hidden></i></button><button class="ic" id="open-set" aria-label="Paramètres" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.1L10.3 2.2L13.7 2.2L13.9 5.1L15.5 5.7L17.7 3.9L20.1 6.3L18.3 8.5L18.9 10.1L21.8 10.3L21.8 13.7L18.9 13.9L18.3 15.5L20.1 17.7L17.7 20.1L15.5 18.3L13.9 18.9L13.7 21.8L10.3 21.8L10.1 18.9L8.5 18.3L6.3 20.1L3.9 17.7L5.7 15.5L5.1 13.9L2.2 13.7L2.2 10.3L5.1 10.1L5.7 8.5L3.9 6.3L6.3 3.9L8.5 5.7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <main class="wrap"><p id="msg" role="status">Chargement de ta semaine…</p>
@@ -225,7 +226,7 @@ html,body{touch-action:pan-x pan-y}
 <div id="deck"><div class="chips" id="dfl"></div><div class="scene"><div class="pile" id="pile"></div><button id="ret" aria-label="Revenir à la carte précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>
 <button class="big" id="compo">Composer ma semaine</button></div>
 <div id="tout"><div class="filt"><input type="search" id="q" placeholder="Chercher un plat ou un ingrédient" aria-label="Chercher un plat ou un ingrédient"><div class="chips" id="fl"></div></div><div class="grid" id="rl"></div></div></div>
-<div id="courses" hidden><div class="duree" id="cote"><button data-cote="0" aria-pressed="true">À acheter</button><button data-cote="1" aria-pressed="false">Mon placard</button></div><div id="placard" hidden></div><div id="achats"><div class="sum"><div class="t"><div><b id="tot"></b>à payer chez Carrefour</div><button id="copy">Copier la liste</button></div><div class="bar" aria-hidden="true"><i id="bar"></i></div><p id="eq"></p></div><label class="tri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Trier par : <b id="tri-n">Rayon</b></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="p-tri" aria-label="Trier la liste"><option value="rayon">Rayon</option><option value="jour">Jour de la semaine</option><option value="recette">Recette</option><option value="prix">Prix, du plus cher au moins cher</option></select></label><div class="lig"><button id="masque" aria-pressed="false">Masquer les pris</button><button id="dispo" aria-pressed="false">J'ai déjà…</button></div><p class="box" id="aide" hidden>Touche « J'en ai » pour retirer un article de ta liste. Il ne compte plus dans le total.</p><button class="big" id="ranger" hidden></button><div id="shop"></div></div></div>
+<div id="courses" hidden><div class="duree" id="cote"><button data-cote="0" aria-pressed="true">À acheter</button><button data-cote="1" aria-pressed="false">Mon placard</button></div><div id="placard" hidden></div><div id="achats"><div class="days" id="jc" role="group" aria-label="Courses de quel jour"></div><div class="sum"><div class="t"><div><b id="tot"></b>à payer chez Carrefour</div><button id="copy">Copier la liste</button></div><div class="bar" aria-hidden="true"><i id="bar"></i></div><p id="eq"></p></div><label class="tri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Trier par : <b id="tri-n">Rayon</b></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="p-tri" aria-label="Trier la liste"><option value="rayon">Rayon</option><option value="jour">Jour de la semaine</option><option value="recette">Recette</option><option value="prix">Prix, du plus cher au moins cher</option></select></label><div class="lig"><button id="masque" aria-pressed="false">Masquer les pris</button><button id="dispo" aria-pressed="false">J'ai déjà…</button></div><p class="box" id="aide" hidden>Touche « J'en ai » pour retirer un article de ta liste. Il ne compte plus dans le total.</p><button class="big" id="ranger" hidden></button><div id="shop"></div></div></div>
 <div id="depenses" hidden><div class="ajout"><label class="big prends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.500"/></svg>Ajouter un ticket<input type="file" id="tk-f" accept="image/*" multiple aria-label="Ajouter un ticket en photo"></label><button id="tk-main">À la main</button></div><div id="dep"></div></div>
 <footer id="pied">Les calories et les protéines sont des estimations. Prix de tes tickets, sinon prix en Drive chez Carrefour relevés le <span id="releve"></span>. Ils peuvent changer, et différer un peu en rayon. Photos des plats : TheMealDB et Unsplash. Photos des produits : Open Food Facts (CC BY-SA) et TheMealDB.</footer></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="head"><h2 id="dt"></h2><button class="ic" id="close" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="body" id="db"></div></dialog>
@@ -241,7 +242,7 @@ const jour = (s,n) => { const [y,m,d] = s.split("-").map(Number); return new Dat
 // La semaine commence le lundi en cours, ou le lundi suivant si on est samedi ou dimanche.
 const lundi = () => { const d = new Date(), w = (d.getDay()+6)%7; return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-w+(w>4?7:0))); };
 const copy = o => JSON.parse(JSON.stringify(o));
-let st = {start:lundi(),meals:generer({},rng(7)),excl:[],cart:{},home:[],fav:[],oui:[],non:[],deux:false,rythme:2,repas:{b:true,m:false,d:true},cap:{b:2,m:5,d:5},stock:{},depuis:"",fait:{},range:null,dehors:{},pesees:[],ajd:"",tri:"rayon",nuit:false,prof:null};
+let st = {start:lundi(),meals:generer({},rng(7)),excl:[],cart:{},pj:{},home:[],fav:[],oui:[],non:[],deux:false,rythme:2,repas:{b:true,m:false,d:true},cap:{b:2,m:5,d:5},stock:{},depuis:"",fait:{},range:null,dehors:{},pesees:[],ajd:"",tri:"rayon",nuit:false,prof:null};
 let prev = null, ref = null, ready = false, timer, chain = Promise.resolve(), filtre = "tous", but = null; // but = repas à remplacer depuis la fenêtre
 
 const applique = () => { REEL = prixTickets(TK); mode(st.repas,st.cap,st.stock); regle(st.prof); gouts(st.oui,st.non); document.documentElement.toggleAttribute("data-nuit",st.nuit); };
@@ -260,7 +261,7 @@ function valide(o) {
   const stock = {}; for (const k in ING) if (o.stock?.[k] > 0) stock[k] = Math.min(20000,+o.stock[k]);
   return {repas,cap:{b:pos(o.cap?.b,1,20,2),m:pos(o.cap?.m,1,20,5),d:pos(o.cap?.d,1,20,5)},stock,depuis:dateOk(o.depuis) ? o.depuis : "",fait:dates(o.fait,v => v),range:o.range && dateOk(o.range.d) && Array.isArray(o.range.k) ? {d:o.range.d,k:l(o.range.k,ING)} : null,dehors:dates(o.dehors,v => Object.hasOwn(MIDIS,v)),
     pesees:(Array.isArray(o.pesees) ? o.pesees : []).filter(x => x && dateOk(x.d) && x.p >= 35 && x.p <= 250).map(x => ({d:x.d,p:+x.p})).sort((a,b) => a.d < b.d ? -1 : 1).slice(-300),ajd:dateOk(o.ajd) ? o.ajd : "",
-    start:o.start,meals:o.meals.map(x => ({b:repas.b ? id(x?.b,"b") : null,m:repas.m ? id(x?.m,"d") : null,d:repas.d ? id(x?.d,"d") : null,c:id(x?.c,"c")})),excl:l(o.excl,ING),cart,home:l(o.home,ING),fav:l(o.fav,BY),oui:l(o.oui,BY),non:l(o.non,BY),deux:o.rythme === 2 && o.deux === true,rythme:2,tri:TRIS[o.tri] ? o.tri : "rayon",nuit:o.nuit === true,prof:profil(o.prof)};
+    start:o.start,meals:o.meals.map(x => ({b:repas.b ? id(x?.b,"b") : null,m:repas.m ? id(x?.m,"d") : null,d:repas.d ? id(x?.d,"d") : null,c:id(x?.c,"c")})),excl:l(o.excl,ING),cart,pj:dates(o.pj,(v,k) => v > 0 && k.slice(0,10) >= o.start && cart[k.slice(10)] > 0),home:l(o.home,ING),fav:l(o.fav,BY),oui:l(o.oui,BY),non:l(o.non,BY),deux:o.rythme === 2 && o.deux === true,rythme:2,tri:TRIS[o.tri] ? o.tri : "rayon",nuit:o.nuit === true,prof:profil(o.prof)};
 }
 const plate = (id,l = "lazy") => `<img class="ph" src="photos/${PHOTO[id]}.webp" data-r="${id}" width="640" height="640" loading="${l}" decoding="async" draggable="false" alt="">`, vig = k => `<img src="${vignette(k)}" width="42" alt="">`,
   produit = k => PRODUIT.has(k) ? `<img class="pr" src="produits/${k}.webp" data-v="${k}" width="58" height="58" loading="lazy" alt="">` : vig(k);
@@ -354,17 +355,30 @@ function drawRecs() {
   $("rl").innerHTML = L.map(r => carte(r,`data-v="${r.id}"`)).join("") || `<p class="box" style="grid-column:1/-1">${filtre === "fav" && !st.fav.length ? "Aucun favori pour l'instant. Touche le cœur d'une recette pour la retrouver ici." : "Aucune recette trouvée."}</p>`;
 }
 const achat = x => x.pack ? `${x.n} ${pl(x.pack,x.n)} de ${gros(x.k,ING[x.k].w[0])}` : gros(x.k,x.a);
-const sert = k => aFaire().reduce((a,x) => a+TOUT.filter(m => PO[x[m]]?.i[k]).length,0); // nombre de repas qui utilisent un produit
-function liste() { const L = courses(aFaire()); return {L,buy:L.filter(x => !st.home.includes(x.k)),home:L.filter(x => st.home.includes(x.k))}; }
+const sert = k => choisis().reduce((a,x) => a+TOUT.filter(m => PO[x[m]]?.i[k]).length,0); // nombre de repas qui utilisent un produit
+let jc = null; // jour choisi dans Courses, ou null pour toute la semaine
+const choisis = () => aFaire().map((x,i) => jc === null || i === jc ? x : {});
+const lot = k => ING[k].w ? ING[k].w[0] : ING[k].u === "pc" ? 1 : 50;
+const cle = (i,k) => iso(jour(st.start,i))+k, prisJour = (i,k) => st.cart[k] ? st.pj[cle(i,k)] || 0 : 0; // paquets pris pour ce jour précis
+function duJour(i) { // ce qu'il faut acheter pour un seul jour, sans recompter ce qui reste des autres paquets
+  const M = aFaire(), t = iso(new Date()), B = M.map((x,j) => { const Q = {}, L = TOUT.filter(m => x[m] && !(m === "d" && st.deux && reste(st.meals,j))).map(m => x[m]); if (st.deux && x.d && double(st.meals,j) && M[j+1].d) L.push(x.d); for (const id of L) for (const k in PO[id]?.i) Q[k] = (Q[k] || 0)+PO[id].i[k]; return Q; });
+  return Object.entries(B[i]).map(([k,q]) => {
+    const g = ING[k], u = lot(k), moi = prisJour(i,k), min = g.u === "pc" ? .25 : 3, S = st.stock[k] || 0;
+    const autres = B.reduce((a,b,x) => x !== i && b[k] && (prisJour(x,k) || (!moi && x < i && cle(x,"") >= t)) ? a+b[k] : a,0);
+    const manque = q-Math.max(0,S+((st.cart[k] || 0)-moi)*u-autres), n = moi || (manque < min ? 0 : Math.ceil(manque/u-1e-9)), a = n*u;
+    return {k,q,n,a,moi,pack:g.w?.[1],c:Math.round(g.p*(g.u === "pc" ? a : a/1000)*100)/100,ok:moi > 0 || !n,chez:!moi && !n && S-autres > q-min};
+  });
+}
+function liste() { const T = jc === null ? courses(aFaire()).map(x => ({...x,ok:st.cart[x.k] >= x.n})) : duJour(jc), L = T.filter(x => !x.chez); return {L,buy:L.filter(x => !st.home.includes(x.k)),home:L.filter(x => st.home.includes(x.k)),chez:T.filter(x => x.chez)}; }
 const RAYONS = ["Légumes","Fruits et fruits à coque","Viandes","Poissons","Œufs et produits laitiers","Légumes secs et tofu","Céréales et féculents","Épicerie"];
-const epices = () => [...new Set(st.meals.flatMap(x => [x.b,x.d]).flatMap(i => BY[i] ? BY[i].pl.replace(", facultatif","").split(", ") : []))].filter(x => x !== "rien").sort((a,b) => a.localeCompare(b,"fr"));
+const epices = () => [...new Set(choisis().flatMap(x => CASES.map(c => x[c])).flatMap(i => BY[i] ? BY[i].pl.replace(", facultatif","").split(", ") : []))].filter(x => x !== "rien").sort((a,b) => a.localeCompare(b,"fr"));
 let cache = false;
 function groupes(L) { // la liste rangée selon le tri choisi : titre, précision, produits
-  const T = st.tri, R = Object.fromEntries(L.map(x => [x.k,x]));
+  const T = jc !== null && st.tri === "jour" ? "recette" : st.tri, R = Object.fromEntries(L.map(x => [x.k,x]));
   if (T === "prix") return L.length ? [{t:"Du plus cher au moins cher",G:[...L].sort((a,b) => b.c-a.c)}] : [];
   if (T !== "jour" && T !== "recette") return RAYONS.map(f => ({t:f,G:L.filter(x => ING[x.k].f === f)})).filter(g => g.G.length);
   const P = new Map(); // jour ou recette → quantités à cet endroit
-  aFaire().forEach((x,i) => { for (const m of TOUT) { const id = x[m]; if (!id) continue; const c = T === "jour" ? i : id, g = P.get(c) || P.set(c,{J:[],m,Q:{},N:[]}).get(c); g.J.push(i); g.N.push(BY[id].n); for (const k in PO[id].i) g.Q[k] = (g.Q[k]||0)+PO[id].i[k]; } });
+  choisis().forEach((x,i) => { for (const m of TOUT) { const id = x[m]; if (!id) continue; const c = T === "jour" ? i : id, g = P.get(c) || P.set(c,{J:[],m,Q:{},N:[]}).get(c); g.J.push(i); g.N.push(BY[id].n); for (const k in PO[id].i) g.Q[k] = (g.Q[k]||0)+PO[id].i[k]; } });
   return [...P].map(([c,g]) => ({t:T === "jour" ? `${JOURS[c]} ${jour(st.start,c).getDate()}` : BY[c].n,q:T === "jour" ? g.N.join(", puis ") : `${NOM[g.m]} : ${g.J.map(i => JOURS[i].toLowerCase()).join(" et ")}`,
     G:Object.keys(g.Q).filter(k => R[k]).map(k => ({...R[k],ici:g.Q[k]})).sort((a,b) => RAYONS.indexOf(ING[a.k].f)-RAYONS.indexOf(ING[b.k].f))})).filter(g => g.G.length);
 }
@@ -380,18 +394,22 @@ function drawPlacard() {
 }
 function drawShop() {
   document.querySelectorAll("#cote button").forEach(b => b.setAttribute("aria-pressed",+b.dataset.cote === cote)); $("placard").hidden = !cote; $("achats").hidden = !!cote; if (cote) return drawPlacard();
-  const {L,buy,home} = liste(), tot = buy.reduce((a,x) => a+x.c,0), ok = x => st.cart[x.k] >= x.n, n = buy.filter(x => !ok(x)).length;
-  const pris = buy.filter(ok).length; $("ranger").hidden = !pris; $("ranger").textContent = `Ranger ${pris} ${pl("article",pris)} dans mon placard`;
+  const auj = iso(new Date()), nj = jc === null ? "" : JOURS[jc].toLowerCase();
+  $("jc").innerHTML = `<button class="tt" data-jc="" aria-pressed="${jc === null}" aria-label="Toute la semaine">Tout</button>`+JOURS.map((j,i) => { const d = jour(st.start,i); return `<button data-jc="${i}" aria-pressed="${i === jc}" ${iso(d) === auj ? 'aria-current="date"' : ""} aria-label="${j} ${d.getDate()}"><small>${j.slice(0,3)}</small>${d.getDate()}</button>`; }).join("");
+  if (jc !== null) $("dates").textContent = `Seulement pour ${nj} ${jour(st.start,jc).getDate()}`;
+  const {L,buy,home,chez} = liste(), tot = buy.reduce((a,x) => a+x.c,0), ok = x => x.ok, n = buy.filter(x => !ok(x)).length;
+  const pris = buy.filter(x => ok(x) && (jc === null || x.moi)).length; $("ranger").hidden = !pris; $("ranger").textContent = `Ranger ${pris} ${pl("article",pris)} dans mon placard`;
   $("tot").textContent = eur(tot);
   $("bar").style.width = (buy.length ? (buy.length-n)/buy.length*100 : 100)+"%";
-  $("eq").textContent = !L.length ? "Rien à acheter pour cette semaine." : n ? `Il reste ${n} ${pl("article",n)} à prendre sur ${buy.length}.` : "Tout est dans le panier.";
-  const T = st.tri, vus = new Set(), frais = `<p class="note" style="margin-top:10px">En rentrant, congèle ce que tu ne cuisines pas dans les 2 jours. Sors-le la veille au réfrigérateur.</p>`, cru = x => ING[x.k].f === "Viandes" || x.k === "saumon";
+  $("eq").textContent = !L.length ? `Rien à acheter pour ${jc === null ? "cette semaine" : nj}.` : n ? `Il reste ${n} ${pl("article",n)} à prendre sur ${buy.length}.` : "Tout est dans le panier.";
+  const T = jc !== null && st.tri === "jour" ? "recette" : st.tri, vus = new Set(), frais = `<p class="note" style="margin-top:10px">En rentrant, congèle ce que tu ne cuisines pas dans les 2 jours. Sors-le la veille au réfrigérateur.</p>`, cru = x => ING[x.k].f === "Viandes" || x.k === "saumon";
   // Par jour ou par recette, un produit partagé apparaît partout où il sert, mais son prix n'est compté qu'une fois.
-  const ligne = (x,g) => { const re = vus.has(x.k), I = ING[x.k]; vus.add(x.k); return cache && ok(x) ? "" : `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}${re ? "-"+g : ""}" data-c="${x.k}" ${ok(x) ? "checked" : ""}>${produit(x.k)}<span>${maj(I.n)}<small>${re ? `Il en faut ${gros(x.k,x.ici)}, déjà compté plus haut` : `${achat(x)}${x.pack && sert(x.k) > 1 ? `, pour ${sert(x.k)}&nbsp;repas` : ""}${I.b ? "<br>"+I.b : ""}`}</small></span><b>${re ? "" : (I.est ? "≈ " : "")+eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${I.n}">J'en ai</button></div>`; };
+  const ligne = (x,g) => { const re = vus.has(x.k), I = ING[x.k]; vus.add(x.k); return cache && ok(x) ? "" : `<div class="it ${ok(x) ? "ok" : ""}"><label><input type="checkbox" id="c-${x.k}${re ? "-"+g : ""}" data-c="${x.k}" ${ok(x) ? "checked" : ""}>${produit(x.k)}<span>${maj(I.n)}<small>${re ? `Il en faut ${gros(x.k,x.ici)}, déjà compté plus haut` : !x.n ? `${gros(x.k,x.q)}, déjà pris avec tes autres courses` : `${achat(x)}${jc === null && x.pack && sert(x.k) > 1 ? `, pour ${sert(x.k)}&nbsp;repas` : ""}${jc !== null && x.pack ? `, il en faut ${gros(x.k,x.q)}` : st.cart[x.k] > 0 && !ok(x) ? `, dont ${st.cart[x.k]} déjà pris` : ""}${I.b ? "<br>"+I.b : ""}`}</small></span><b>${re || !x.n ? "" : (I.est ? "≈ " : "")+eur(x.c)}</b></label><button data-h="${x.k}" aria-label="J'ai déjà : ${I.n}">J'en ai</button></div>`; };
   $("p-tri").value = T; $("tri-n").textContent = TRIS[T].split(",")[0].split(" ")[0];
-  $("shop").innerHTML = groupes(buy).map(({t,q,G},g) => { const p = G.filter(ok).length; return `<section><h2><span>${t}</span><small>${p === G.length ? "Tout est pris" : p+" sur "+G.length}</small></h2>${q ? `<p class="note" style="margin:0">${q}</p>` : ""}${G.map(x => ligne(x,g)).join("")}${T === "rayon" && G.some(cru) ? frais : ""}</section>`; }).join("")
-    +(T !== "rayon" && buy.some(cru) ? frais.replace("congèle ce","congèle la viande et le saumon frais") .replace("Sors-le","Sors-les") : "")
+  $("shop").innerHTML = groupes(buy).map(({t,q,G},g) => { const p = G.filter(ok).length; return `<section><h2><span>${t}</span><small>${p === G.length ? "Tout est pris" : p+" sur "+G.length}</small></h2>${q ? `<p class="note" style="margin:0">${q}</p>` : ""}${G.map(x => ligne(x,g)).join("")}${jc === null && T === "rayon" && G.some(cru) ? frais : ""}</section>`; }).join("")
+    +(jc === null && T !== "rayon" && buy.some(cru) ? frais.replace("congèle ce","congèle la viande et le saumon frais") .replace("Sors-le","Sors-les") : "")
     +(home.length ? `<section><h2>Déjà chez toi</h2>${home.map(x => `<div class="it h"><label>${produit(x.k)}<span>${maj(ING[x.k].n)}<small>Vérifie qu'il t'en reste ${gros(x.k,x.q)}</small></span></label><button data-h="${x.k}">À acheter</button></div>`).join("")}</section>` : "")
+    +(chez.length ? `<section><h2>Déjà dans ton placard</h2><p class="note">${maj(chez.map(x => ING[x.k].n).join(", "))}.</p></section>` : "")
     +(epices().length ? `<section><h2>À vérifier dans le placard</h2><p class="note">${epices().join(", ")}. Non compté dans le total.</p></section>` : "")
     +`<p class="note" style="margin-top:18px">Le signe ≈ marque un produit vendu à la pièce ou au poids : le prix est réel, mais le poids est estimé.</p>`;
 }
@@ -402,6 +420,7 @@ function envoie() {
   chain = chain.then(() => ref.set(v)).then(() => msg(""),() => msg("La dernière modification n'est pas enregistrée en ligne. Vérifie ta connexion et réessaie.")).finally(() => { encours--; });
 }
 function save() {
+  for (const c in st.pj) if (!st.cart[c.slice(10)]) delete st.pj[c];
   try { localStorage.setItem(KEY,JSON.stringify(st)); } catch {}
   clearTimeout(attente); attente = setTimeout(envoie,600);
 }
@@ -444,7 +463,7 @@ function reglages() {
   <h3>Tes repas et leur prix maximum</h3><p class="note">Active les repas que tu veux dans ton menu, puis règle le prix maximum d'une portion.</p>${CASES.map(c => `<div class="rg"><div class="h"><label><input type="checkbox" id="r-${c}" ${st.repas[c] ? "checked" : ""}>${{b:"Matin",m:"Midi",d:"Soir"}[c]}</label><b id="rv-${c}"></b></div><input type="range" id="rc-${c}" min="1" max="20" step="0.5" value="${st.cap[c]}" aria-label="Prix maximum : ${{b:"matin",m:"midi",d:"soir"}[c]}"><small id="rn-${c}"></small></div>`).join("")}<p class="box" id="r-tot" role="status"></p>
   <h3>Cuisine</h3><label class="f1">Rythme<select id="p-deux">${o(1,"Un plat pour deux soirs de suite",+st.deux)}${o(0,"Un plat différent chaque soir",+st.deux)}</select></label>
   <h3>Apparence</h3><label class="f1">Couleurs<select id="p-nuit">${o(0,"Claires",+st.nuit)}${o(1,"Sombres",+st.nuit)}</select></label>
-  <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p><p class="note">Version 10 de l'appli</p>`);
+  <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p><p class="note">Version 11 de l'appli</p>`);
   res(); jauges();
 }
 function jauges(v = {}) { // v = valeurs en cours de réglage
@@ -483,13 +502,17 @@ $("db").onchange = e => { const id = e.target.id;
   else if (/^rc-[bmd]$/.test(id)) { const c = id[3], v = +e.target.value; change(() => { st.cap[c] = v; applique(); repare(); },`Prix maximum réglé à ${eur(v)}`); jauges(); }
   else if (id.startsWith("p-")) { const p = profil(Object.fromEntries([["adj",st.prof?.adj || 0]].concat(["sexe","age","taille","poids","act"].map(k => [k,$("p-"+k).value])))); if (p) change(() => { st.prof = p; applique(); repare(); },"Portions ajustées"); res(); } };
 $("p-tri").onchange = e => { st.tri = e.target.value; drawShop(); save(); };
-$("shop").onchange = e => { const k = e.target.dataset.c, id = e.target.id; if (!ready) return draw(); if (e.target.checked) st.cart[k] = courses(aFaire()).find(x => x.k === k).n; else delete st.cart[k]; draw(); $(id)?.focus({preventScroll:true}); save(); };
+$("shop").onchange = e => { const k = e.target.dataset.c, id = e.target.id; if (!ready) return draw(); const x = liste().buy.find(x => x.k === k);
+  if (jc === null) { if (e.target.checked) st.cart[k] = x.n; else delete st.cart[k]; }
+  else if (e.target.checked) { st.cart[k] = (st.cart[k] || 0)+x.n; st.pj[cle(jc,k)] = x.n; }
+  else if (x.moi) { delete st.pj[cle(jc,k)]; st.cart[k] -= x.moi; if (!(st.cart[k] > 0)) delete st.cart[k]; } else delete st.cart[k];
+  draw(); $(id)?.focus({preventScroll:true}); save(); };
 $("q").oninput = drawRecs;
 { let x0, y0; $("day").addEventListener("touchstart",e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; },{passive:true}); // glisser = changer de jour
   $("day").addEventListener("touchend",e => { const dx = e.changedTouches[0].clientX-x0, dy = e.changedTouches[0].clientY-y0; if (Math.abs(dx) > 60 && Math.abs(dx) > 2*Math.abs(dy)) { dj = Math.max(0,Math.min(6,dj+(dx < 0 ? 1 : -1))); draw(); } },{passive:true}); }
 $("dispo").onclick = () => { const on = $("shop").classList.toggle("ai"); $("dispo").setAttribute("aria-pressed",on); $("dispo").textContent = on ? "Terminé" : "J'ai déjà…"; $("aide").hidden = !on; };
 $("masque").onclick = () => { cache = !cache; $("masque").setAttribute("aria-pressed",cache); drawShop(); };
-$("copy").onclick = async () => { const vu = new Set(), t = groupes(liste().buy).flatMap(g => g.G).filter(x => !vu.has(x.k) && vu.add(x.k)).map(x => `- ${ING[x.k].n} : ${achat(x)}`).join("\n"); let ok = 1;
+$("copy").onclick = async () => { const vu = new Set(), t = groupes(liste().buy).flatMap(g => g.G).filter(x => x.n && !vu.has(x.k) && vu.add(x.k)).map(x => `- ${ING[x.k].n} : ${achat(x)}`).join("\n"); let ok = 1;
   try { await navigator.clipboard.writeText(t); } catch { ok = 0; }
   $("copy").textContent = ok ? "Liste copiée" : "La copie a échoué"; setTimeout(() => { $("copy").textContent = "Copier la liste"; },2500); };
 addEventListener("error",e => { const i = e.target; if (i.classList?.contains("pr")) { i.className = ""; i.src = vignette(i.dataset.v); return; } if (i.dataset?.r) { if (!i.src.includes("?")) { i.src += "?direct"; return; } i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
@@ -598,9 +621,10 @@ document.addEventListener("click",e => { const b = e.target.closest("button"); i
   else if (b.id === "tk-moins") { change(() => { st.start = lundi(); dj = null; nouvelle(); },"Nouvelle semaine générée"); } });
 
 // ---- Placard, midi, collation, soir pressé ----
-function consomme(i,c) { const id = st.meals[i]?.[c], d = iso(jour(st.start,i)); if (!id || st.fait[d+c]) return; st.fait[d+c] = 1; for (const [k,q] of Object.entries(PO[id].i)) if (st.stock[k]) { st.stock[k] -= q; if (st.stock[k] < (ING[k].u === "pc" ? .25 : 3)) delete st.stock[k]; } }
+function consomme(i,c) { const id = st.meals[i]?.[c], d = iso(jour(st.start,i)); if (!id || st.fait[d+c]) return; st.fait[d+c] = 1; for (const [k,q] of Object.entries(PO[id].i)) { if (st.cart[k] > 0) auPlacard(k,st.cart[k]); if (st.stock[k]) { st.stock[k] -= q; if (st.stock[k] < (ING[k].u === "pc" ? .25 : 3)) delete st.stock[k]; } } }
 function rattrape() { if (!st.depuis) return; const t = iso(new Date()); let n = 0; st.meals.forEach((x,i) => { const d = iso(jour(st.start,i)); if (d < t && d >= st.depuis) for (const c of TOUT) if (x[c] && !st.fait[d+c]) { consomme(i,c); n++; } }); if (n) save(); }
-$("ranger").onclick = () => { const L = liste().buy.filter(x => st.cart[x.k] >= x.n); change(() => { for (const x of L) { st.stock[x.k] = (st.stock[x.k] || 0)+x.a; delete st.cart[x.k]; } const t = iso(new Date()); st.depuis ||= t; st.range = {d:t,k:[...new Set([...(st.range?.d === t ? st.range.k : []),...L.map(x => x.k)])]}; },`${L.length} ${pl("article",L.length)} au placard`); };
+function auPlacard(k,n) { st.stock[k] = (st.stock[k] || 0)+n*lot(k); st.cart[k] -= n; if (!(st.cart[k] > 0)) delete st.cart[k]; const t = iso(new Date()); st.depuis ||= t; st.range = {d:t,k:[...new Set([...(st.range?.d === t ? st.range.k : []),k])]}; }
+$("ranger").onclick = () => { const L = liste().buy.filter(x => x.ok && (jc === null || x.moi)); change(() => { for (const x of L) { auPlacard(x.k,x.moi || st.cart[x.k]); if (jc !== null) delete st.pj[cle(jc,x.k)]; } },`${L.length} ${pl("article",L.length)} au placard`); };
 $("placard").addEventListener("change",e => { const i = e.target, k = i.dataset.sq; if (i.id === "st-plus" && ING[i.value]) { const g = i.value; change(() => { st.stock[g] = (st.stock[g] || 0)+(ING[g].w?.[0] || (ING[g].u === "pc" ? 1 : 500)); st.depuis ||= iso(new Date()); },`${maj(ING[g].n)} : au placard`); } else if (k) { const v = Math.min(20000,montant(i.value)); change(() => { if (v > 0) st.stock[k] = v; else delete st.stock[k]; },"Quantité modifiée"); } });
 $("day").addEventListener("change",e => { if (e.target.id !== "midi") return; const d = iso(jour(st.start,dj)), v = e.target.value; change(() => { if (v) st.dehors[d] = v; else delete st.dehors[d]; },v ? "Midi noté" : "Midi effacé"); });
 function presse() { const ks = dispo(st.meals[dj].d), L = pool("d",st.excl).filter(r => r.t <= 10 && r.id !== st.meals[dj].d).map(r => ({r,k:Object.keys(r.i).filter(k => !ks.has(k)).length,u:st.meals.some(x => x.d === r.id || x.m === r.id)})).sort((a,b) => a.u-b.u || a.k-b.k);
@@ -633,8 +657,8 @@ function poids() {
   ${L.length ? `<h3>Tes pesées</h3>${[...L].reverse().map(p => `<div class="pes"><span>${maj(court(p.d,{weekday:"long",day:"numeric",month:"long"}))}</span><b>${kg(p.p)}</b><button data-pdx="${p.d}" aria-label="Enlever cette pesée">${croix}</button></div>`).join("")}` : ""}`);
 }
 $("db").addEventListener("input",e => { if (/^rc-[bmd]$/.test(e.target.id)) jauges({[e.target.id[3]]:+e.target.value}); });
-document.addEventListener("click",e => { const g = e.target.closest("[data-pt]"); if (g) $("pt").textContent = g.dataset.pt; const b = e.target.closest("button") || (e.target.closest(".tile")?.querySelector("[data-rapide]")); if (!b || !ready) return; const {cote:c,col,vite,rapide,so,cu:id,w,pas,mt,mx,pdx} = b.dataset;
-  if (c) { cote = +c; draw(); } else if (col !== undefined) change(() => { st.meals[dj].c = col || null; },col ? "Collation ajoutée, aussi dans tes courses" : "Collation retirée");
+document.addEventListener("click",e => { const g = e.target.closest("[data-pt]"); if (g) $("pt").textContent = g.dataset.pt; const b = e.target.closest("button") || (e.target.closest(".tile")?.querySelector("[data-rapide]")); if (!b || !ready) return; const {cote:c,jc:jx,col,vite,rapide,so,cu:id,w,pas,mt,mx,pdx} = b.dataset;
+  if (c) { cote = +c; draw(); } else if (jx !== undefined) { jc = jx === "" || +jx === jc ? null : +jx; draw(); $("jc").querySelector("[aria-pressed=true]").focus({preventScroll:true}); } else if (col !== undefined) change(() => { st.meals[dj].c = col || null; },col ? "Collation ajoutée, aussi dans tes courses" : "Collation retirée");
   else if (vite) presse(); else if (rapide) { $("dlg").close(); change(() => { st.meals[dj].d = rapide; },`Ce soir : ${BY[rapide].n}`); }
   else if (so) change(() => { delete st.stock[so]; },`${maj(ING[so].n)} : enlevé du placard`);
   else if (id) { const i = w ? +w[0] : 0; cu = {id,w,i:0,n:w && w[1] === "d" && double(st.meals,i) ? 2 : 1}; garde(); cuisine(); }
