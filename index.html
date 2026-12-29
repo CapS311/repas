@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Planificateur de repas pour téléphone, en français. Il compose 7 petits-déjeuners et 7 dîners pour une personne, avec des portions ajustées à son profil pour prendre du muscle. On trie 154 recettes en glissant les cartes à gauche ou à droite, et le menu suit ces choix. On garde ses favoris, on cuisine un soir pour deux, on remplace un plat ou on exclut un aliment. L'écran Courses donne la liste à cocher au magasin. Le menu s'ouvre sur le dîner du jour, avec une grande photo du plat, sur fond blanc avec des touches de vert et de jaune très clairs. Autres noms : menu de la semaine, meal planner, batch cooking.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-bol-180.png"><link rel="icon" href="icone-bol-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Repas"><meta name="theme-color" content="#ffffff">
 <style>
 @font-face {
@@ -463,7 +463,7 @@ function reglages() {
   <h3>Tes repas et leur prix maximum</h3><p class="note">Active les repas que tu veux dans ton menu, puis règle le prix maximum d'une portion.</p>${CASES.map(c => `<div class="rg"><div class="h"><label><input type="checkbox" id="r-${c}" ${st.repas[c] ? "checked" : ""}>${{b:"Matin",m:"Midi",d:"Soir"}[c]}</label><b id="rv-${c}"></b></div><input type="range" id="rc-${c}" min="1" max="20" step="0.5" value="${st.cap[c]}" aria-label="Prix maximum : ${{b:"matin",m:"midi",d:"soir"}[c]}"><small id="rn-${c}"></small></div>`).join("")}<p class="box" id="r-tot" role="status"></p>
   <h3>Cuisine</h3><label class="f1">Rythme<select id="p-deux">${o(1,"Un plat pour deux soirs de suite",+st.deux)}${o(0,"Un plat différent chaque soir",+st.deux)}</select></label>
   <h3>Apparence</h3><label class="f1">Couleurs<select id="p-nuit">${o(0,"Claires",+st.nuit)}${o(1,"Sombres",+st.nuit)}</select></label>
-  <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p><p class="note">Version 11 de l'appli</p>`);
+  <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p><p class="note">Version 12 de l'appli</p>`);
   res(); jauges();
 }
 function jauges(v = {}) { // v = valeurs en cours de réglage
