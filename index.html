@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>Mes repas de la semaine</title>
 <meta name="claude:search" content="Planificateur de repas pour téléphone, en français. Il compose 7 petits-déjeuners et 7 dîners pour une personne, avec des portions ajustées à son profil pour prendre du muscle. On trie 154 recettes en glissant les cartes à gauche ou à droite, et le menu suit ces choix. On garde ses favoris, on cuisine un soir pour deux, on remplace un plat ou on exclut un aliment. L'écran Courses donne la liste à cocher au magasin. Le menu s'ouvre sur le dîner du jour, avec une grande photo du plat, sur fond blanc avec des touches de vert et de jaune très clairs. Autres noms : menu de la semaine, meal planner, batch cooking.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Repas"><meta name="theme-color" content="#ffffff">
@@ -193,6 +193,8 @@ header{padding-top:calc(16px + env(safe-area-inset-top))!important}.days,.filt{t
 html{overscroll-behavior-y:none}body{-webkit-touch-callout:none}
 @media(min-width:900px){nav{padding-bottom:0}#toast{bottom:24px}}
 #nex{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--sun);font:600 13px/20px Figtree,system-ui,sans-serif;text-align:center}#nex[hidden]{display:none}
+.phb{display:block;position:relative;z-index:1;width:100%;min-height:0;overflow:hidden}.matin .phb{width:72px;border-radius:18px}.phb img{pointer-events:none}.tile .hrt{z-index:2}
+html,body{touch-action:pan-x pan-y}
 </style></head><body>
 <header class="wrap"><div><h1 id="h1">Mes repas</h1><p id="dates"></p></div><div class="outils"><button class="ic" id="open-ex" aria-label="Aliments à bannir" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><i id="nex" hidden></i></button><button class="ic" id="open-set" aria-label="Paramètres" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.1L10.3 2.2L13.7 2.2L13.9 5.1L15.5 5.7L17.7 3.9L20.1 6.3L18.3 8.5L18.9 10.1L21.8 10.3L21.8 13.7L18.9 13.9L18.3 15.5L20.1 17.7L17.7 20.1L15.5 18.3L13.9 18.9L13.7 21.8L10.3 21.8L10.1 18.9L8.5 18.3L6.3 20.1L3.9 17.7L5.7 15.5L5.1 13.9L2.2 13.7L2.2 10.3L5.1 10.1L5.7 8.5L3.9 6.3L6.3 3.9L8.5 5.7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <main class="wrap"><p id="msg" role="status">Chargement de ta semaine…</p>
@@ -235,6 +237,8 @@ function valide(o) {
 }
 const plate = (id,l = "lazy") => `<img class="ph" src="photos/${PHOTO[id]}.webp" data-r="${id}" width="640" height="640" loading="${l}" decoding="async" draggable="false" alt="">`, vig = k => `<img src="${vignette(k)}" width="42" alt="">`,
   produit = k => PRODUIT.has(k) ? `<img class="pr" src="produits/${k}.webp" data-v="${k}" width="58" height="58" loading="lazy" alt="">` : vig(k);
+// Chaque photo est un vrai bouton : sur iPhone, un toucher sur une simple image peut rester sans effet.
+const photo = (id,at,c) => `<button class="phb ${c}" ${at} tabindex="-1" aria-hidden="true">${plate(id)}</button>`;
 const coeur = id => { const on = st.fav.includes(id); return `<button class="hrt" data-f="${id}" aria-pressed="${on}" aria-label="Favori : ${BY[id].n}"><svg width="26" height="26" viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20.5 9C20.5 15 12 20 12 20Z"/></svg></button>`; };
 const nomIng = (k,q) => q > 1 && ING[k].pl || ING[k].n;
 const gros = (k,q) => { const g = ING[k]; return g.u === "pc" ? `${q === .5 ? "½" : q} ${nomIng(k,q)}` : q >= 1000 ? `${String(q/1000).replace(".",",")} ${g.u === "g" ? "kg" : "l"}` : `${q} ${g.u}`; };
@@ -258,8 +262,8 @@ function drawWeek() {
   $("days").innerHTML = JOURS.map((j,i) => `<button data-j="${i}" aria-pressed="${i === dj}" ${i === a ? 'aria-current="date"' : ""} aria-label="${j} ${jour(st.start,i).getDate()}"><small>${j.slice(0,3)}</small>${jour(st.start,i).getDate()}</button>`).join("");
   const re = reste(M,dj), db = double(M,dj), B = BY[x.b], D = BY[x.d];
   const k = ["b","d"].reduce((s,m) => s+(PO[x[m]]?.k || 0),0), p = ["b","d"].reduce((s,m) => s+(PO[x[m]]?.p || 0),0), b = bilan(M);
-  $("day").innerHTML = (B ? `<article class="matin">${plate(x.b)}<div><p class="lab">Petit-déjeuner</p><button class="go" data-o="${dj}b">${B.n}</button><p class="info">${B.t} min · ${eur(PO[x.b].c)}</p></div><button class="sw" data-s="${dj}b" aria-label="Changer ${B.n}">Changer</button></article>` : vide("b"))
-    +(D ? `<article class="soir"><div class="photo">${plate(x.d)}</div>${coeur(x.d)}<div class="txt"><div class="quand"><p class="lab">${dj === a ? "Ce soir" : "Dîner"}</p>${db ? '<span class="tag">Cuisine pour 2 soirs</span>' : re ? '<span class="tag">Déjà prêt, à réchauffer</span>' : ""}</div><button class="go ti" data-o="${dj}d">${D.n}</button><p class="info">${faits(x.d,re ? 5 : D.t)}</p><div class="duo"><button class="voir" data-o="${dj}d">Voir la recette</button><button class="sw" data-s="${dj}d" aria-label="Changer ${D.n}">Changer</button></div></div></article>` : vide("d"))
+  $("day").innerHTML = (B ? `<article class="matin">${photo(x.b,`data-o="${dj}b"`,"")}<div><p class="lab">Petit-déjeuner</p><button class="go" data-o="${dj}b">${B.n}</button><p class="info">${B.t} min · ${eur(PO[x.b].c)}</p></div><button class="sw" data-s="${dj}b" aria-label="Changer ${B.n}">Changer</button></article>` : vide("b"))
+    +(D ? `<article class="soir">${photo(x.d,`data-o="${dj}d"`,"photo")}${coeur(x.d)}<div class="txt"><div class="quand"><p class="lab">${dj === a ? "Ce soir" : "Dîner"}</p>${db ? '<span class="tag">Cuisine pour 2 soirs</span>' : re ? '<span class="tag">Déjà prêt, à réchauffer</span>' : ""}</div><button class="go ti" data-o="${dj}d">${D.n}</button><p class="info">${faits(x.d,re ? 5 : D.t)}</p><div class="duo"><button class="voir" data-o="${dj}d">Voir la recette</button><button class="sw" data-s="${dj}d" aria-label="Changer ${D.n}">Changer</button></div></div></article>` : vide("d"))
     +`<div class="need"><p><b>${k}</b> kcal sur ${BES.k}<span class="bar" style="display:block"><i style="width:${Math.min(100,k/BES.k*100)}%"></i></span></p><p><b>${p} g</b> de protéines sur ${BES.p}<span class="bar" style="display:block"><i style="width:${Math.min(100,p/BES.p*100)}%"></i></span></p></div>`;
   $("plan").innerHTML = M.map((y,i) => { const r = BY[y.d]; if (!r || reste(M,i)) return ""; const two = double(M,i); return `<button data-j="${i}">${plate(y.d)}<span><small>${JOURS[i]}${two ? " et "+JOURS[i+1].toLowerCase() : ""}</small>${r.n}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join("")
     +`<p class="note" style="margin-top:12px">${eur(b.cout)} de quantités cuisinées dans la semaine. En caisse&nbsp;: ${eur(caisse(M))}, pour un budget de 49 €.</p>`;
@@ -267,7 +271,7 @@ function drawWeek() {
 const FIL = {tous:["Tous",() => true],fav:["Favoris",r => st.fav.includes(r.id)],b:["Petit-déj",r => r.m === "b"],d:["Dîner",r => r.m === "d"],vite:["20 min ou moins",r => r.t <= 20],vege:["Sans viande ni poisson",r => !r.viande && !r.poisson],oui:["Validées",r => st.oui.includes(r.id)],non:["Refusées",r => st.non.includes(r.id)],deux:["Bon réchauffé",r => r.m === "d" && !r.nb],four:["Au four",r => r.four]};
 const plat = t => t.toLowerCase().replaceAll("œ","oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const trouve = (L,q) => { const w = plat(q).split(/\s+/).filter(Boolean); return L.filter(r => { const t = plat(r.n+" "+Object.keys(r.i).map(k => ING[k].n).join(" ")); return w.every(x => t.includes(x)); }); };
-const carte = (r,at,plus = "") => `<div class="tile ${r.m}"><div class="fd">${plate(r.id)}</div><button class="go" ${at}>${r.n}</button><p class="info">${r.t} min · ${eur(PO[r.id].c)}<br>${PO[r.id].p} g de protéines${plus}</p>${coeur(r.id)}</div>`;
+const carte = (r,at,plus = "") => `<div class="tile ${r.m}">${photo(r.id,at,"fd")}<button class="go" ${at}>${r.n}</button><p class="info">${r.t} min · ${eur(PO[r.id].c)}<br>${PO[r.id].p} g de protéines${plus}</p>${coeur(r.id)}</div>`;
 const puces = (keys,cur) => keys.map(k => `<button data-k="${k}" aria-pressed="${k === cur}">${FIL[k][0]}</button>`).join("");
 let tri = true, df = "tous", passe = [], saute = null;
 const ordre = (() => { const r = rng(11), a = m => melange(REC.filter(x => x.m === m),r), B = a("b"), D = a("d"), L = []; while (B.length || D.length) { L.push(...D.splice(0,2),...B.splice(0,1)); } return L; })();
@@ -382,7 +386,7 @@ function reglages() {
   <label class="f1" style="margin-top:12px">Activité<select id="p-act">${["1.2","1.375","1.55","1.725"].map(k => o(k,ACT[k],p.act ?? 1.55)).join("")}</select></label><p class="box" id="p-res"></p>
   <h3>Cuisine</h3><label class="f1">Rythme<select id="p-deux">${o(1,"Un plat pour deux soirs de suite",+st.deux)}${o(0,"Un plat différent chaque soir",+st.deux)}</select></label>
   <h3>Apparence</h3><label class="f1">Couleurs<select id="p-nuit">${o(0,"Claires",+st.nuit)}${o(1,"Sombres",+st.nuit)}</select></label>
-  <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p>`);
+  <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p><p class="note">Version 8 de l'appli</p>`);
   res();
 }
 const res = () => { $("p-res").textContent = st.prof ? `Objectif par jour : environ ${BES.k} kcal et ${BES.p} g de protéines${st.prof.act > 1.2 ? ", dont 300 kcal de plus que tes dépenses pour prendre du muscle" : ". Quand tu commences tes séances, change ton activité ici : les portions augmentent pour prendre du muscle"}. C'est une estimation : pèse-toi chaque semaine et ajuste.` : "Remplis ton âge (18 ans ou plus), ta taille et ton poids pour calculer tes portions."; };
@@ -424,6 +428,7 @@ $("copy").onclick = async () => { const vu = new Set(), t = groupes(liste().buy)
   try { await navigator.clipboard.writeText(t); } catch { ok = 0; }
   $("copy").textContent = ok ? "Liste copiée" : "La copie a échoué"; setTimeout(() => { $("copy").textContent = "Copier la liste"; },2500); };
 addEventListener("error",e => { const i = e.target; if (i.classList?.contains("pr")) { i.className = ""; i.src = vignette(i.dataset.v); return; } if (i.dataset?.r) { if (!i.src.includes("?")) { i.src += "?direct"; return; } i.src = dessin(BY[i.dataset.r]); delete i.dataset.r; } },true); // sans photo, on garde l'assiette dessinée
+addEventListener("gesturestart",e => e.preventDefault(),{passive:false}); // un pincement involontaire coupait les bords de l'écran
 addEventListener("hashchange",() => { draw(); scrollTo(0,0); });
 document.addEventListener("click",e => {
   // toute la carte ouvre la recette, photo comprise : Safari n'étend pas toujours le bouton du titre à la photo
