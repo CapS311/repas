@@ -612,10 +612,10 @@ const CUISINE = {
   maison:"stroganoff soupechou velbrocoli velcarotte souptomate parmpoulet painviande galettespdt gratinpoulet potee soupepoisson saladelent haricotstomate pureeepinards saumon colin maquereau soupe poulet-four colin-four porc-pommes porc-lentilles cuisses cuisses-riz dinde-creme hachis thon-pdt sardines-pdt galettecomplete galettesaumon cabillaudpuree parmentierpoisson porcchou saucisselent saucissepuree boeufcarottes courgefarcie jambonendive choufleurgratin v-croque v-omelette omelette"};
 for (const c in CUISINE) for (const x of CUISINE[c].split(" ")) BY["d-"+x].cui = c;
 const RICHE = ["emmental","mozza","parmesan","feta","creme","coco","ricotta","gnocchi","saucisse","jambon","bun","cacahuete"];
-const ENVIES = {italien:["Italien",r => r.cui === "italien"],asiatique:["Asiatique",r => r.cui === "asiatique"],mexicain:["Mexicain",r => r.cui === "mexicain"],soleil:["Méditerranée et Orient",r => r.cui === "soleil"],maison:["Cuisine de chez nous",r => r.cui === "maison"],
-  leger:["Léger",r => !RICHE.some(k => r.i[k]) && Object.keys(r.i).reduce((a,k) => a+(ING[k].f === "Légumes" ? r.i[k] : 0),0) >= 150],vege:["Sans viande ni poisson",r => !r.viande && !r.poisson],poisson:["Poisson",r => r.poisson],vite:["15 min ou moins",r => r.t <= 15]};
+const ENVIES = {vege:["Végétarien",r => !r.viande && !r.poisson],italien:["Italien",r => r.cui === "italien"],asiatique:["Asiatique",r => r.cui === "asiatique"],mexicain:["Mexicain",r => r.cui === "mexicain"],soleil:["Méditerranée et Orient",r => r.cui === "soleil"],maison:["Cuisine de chez nous",r => r.cui === "maison"],
+  leger:["Léger",r => !RICHE.some(k => r.i[k]) && Object.keys(r.i).reduce((a,k) => a+(ING[k].f === "Légumes" ? r.i[k] : 0),0) >= 150],poisson:["Poisson",r => r.poisson],vite:["15 min ou moins",r => r.t <= 15]};
 let ENVIE = [], NOTE = ""; // envies choisies, Nutri-Score minimum
-const envie = r => ENVIE.some(e => ENVIES[e][1](r));
+const envie = r => { const L = ENVIE.filter(e => e !== "vege"); return (L.length === ENVIE.length || ENVIES.vege[1](r)) && (!L.length || L.some(e => ENVIES[e][1](r))); }; // « végétarien » se combine avec les autres envies
 const noteOk = (k,n = NOTE) => !n || k === "huile" || !NS[k] || NS[k].toUpperCase() <= n; // l'huile de cuisson n'est pas comptée
 // Besoins : formule de Mifflin-St Jeor × activité, plus 300 kcal et 1,8 g de protéines par kilo pour prendre du muscle.
 // Sans sport : pas de surplus et 1,4 g par kilo, car le surplus irait surtout en graisse.
