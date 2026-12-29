@@ -100,7 +100,7 @@ button:disabled{opacity:.45;cursor:default}img{display:block;max-width:100%}
 .wrap{max-width:720px;margin:auto;padding-inline:16px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px!important}
 h1{font-size:32px}#dates{color:var(--soft);font-size:15px;margin-top:2px}
-.ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pale);display:grid;place-items:center}
+.outils{display:flex;gap:8px;flex:none}.ic{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:var(--pale);display:grid;place-items:center}
 main{padding-bottom:108px}h2{font-size:22px}
 #msg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--pale);font-size:15px}#msg:empty{display:none}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;position:sticky;top:0;background:var(--bg);padding-block:12px 10px;z-index:2}
@@ -192,8 +192,9 @@ header{padding-top:calc(16px + env(safe-area-inset-top))!important}.days,.filt{t
 @media(max-width:899px){.days,.filt{padding-top:max(12px,env(safe-area-inset-top))}.pile{height:max(300px,calc(100dvh - 252px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}.pile.court{height:max(260px,calc(100dvh - 314px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}}
 html{overscroll-behavior-y:none}body{-webkit-touch-callout:none}
 @media(min-width:900px){nav{padding-bottom:0}#toast{bottom:24px}}
+#nex{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--sun);font:600 13px/20px Figtree,system-ui,sans-serif;text-align:center}#nex[hidden]{display:none}
 </style></head><body>
-<header class="wrap"><div><h1 id="h1">Mes repas</h1><p id="dates"></p></div><button class="ic" id="open-set" aria-label="Réglages" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+<header class="wrap"><div><h1 id="h1">Mes repas</h1><p id="dates"></p></div><div class="outils"><button class="ic" id="open-ex" aria-label="Aliments à bannir" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><i id="nex" hidden></i></button><button class="ic" id="open-set" aria-label="Paramètres" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.1L10.3 2.2L13.7 2.2L13.9 5.1L15.5 5.7L17.7 3.9L20.1 6.3L18.3 8.5L18.9 10.1L21.8 10.3L21.8 13.7L18.9 13.9L18.3 15.5L20.1 17.7L17.7 20.1L15.5 18.3L13.9 18.9L13.7 21.8L10.3 21.8L10.1 18.9L8.5 18.3L6.3 20.1L3.9 17.7L5.7 15.5L5.1 13.9L2.2 13.7L2.2 10.3L5.1 10.1L5.7 8.5L3.9 6.3L6.3 3.9L8.5 5.7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <main class="wrap"><p id="msg" role="status">Chargement de ta semaine…</p>
 <div id="week"><div class="days" id="days" role="group" aria-label="Jours"></div><div id="day"></div>
 <div class="plan"><div class="tete"><h2>Tes dîners</h2><button class="lien" id="gen" disabled>Nouvelle semaine</button></div><div id="plan"></div></div></div>
@@ -246,14 +247,14 @@ function draw() {
   const v = vue(); if (dj === null) dj = Math.max(0,auj()); tri = v === "t";
   $("week").hidden = v !== "m"; $("recs").hidden = v !== "r" && !tri; $("courses").hidden = v !== "c"; $("pied").hidden = tri;
   $("h1").textContent = {m:dj === auj() ? "Aujourd'hui" : JOURS[dj],t:"Trier",r:"Recettes",c:"Courses"}[v];
-  $("dates").textContent = v === "m" ? `${dj === auj() ? JOURS[dj]+" " : ""}${fd(dj)}` : `Semaine du ${fd(0)} au ${fd(6)}`;
+  $("dates").textContent = v === "m" ? `${dj === auj() ? JOURS[dj]+" " : ""}${fd(dj)}` : `Du ${fd(0)} au ${fd(6)}`;
   for (const k of ["m","t","r","c"]) k === v ? $("n-"+k).setAttribute("aria-current","page") : $("n-"+k).removeAttribute("aria-current");
-  $("nb").textContent = restantes("tous").length || "";
+  $("nb").textContent = restantes("tous").length || ""; $("nex").textContent = st.excl.length; $("nex").hidden = !st.excl.length;
   ({m:drawWeek,t:drawRecs,r:drawRecs,c:drawShop})[v]();
 }
 const faits = (id,t) => `${t} min · ${PO[id].p} g de protéines · ${eur(PO[id].c)}`;
 function drawWeek() {
-  const M = st.meals, a = auj(), x = M[dj], vide = m => `<p class="box">${NOM[m]} : aucune recette ne correspond. Retire une exclusion, puis génère une semaine.</p>`;
+  const M = st.meals, a = auj(), x = M[dj], vide = m => `<p class="box">${NOM[m]} : aucune recette ne correspond. Remets un aliment banni, puis génère une semaine.</p>`;
   $("days").innerHTML = JOURS.map((j,i) => `<button data-j="${i}" aria-pressed="${i === dj}" ${i === a ? 'aria-current="date"' : ""} aria-label="${j} ${jour(st.start,i).getDate()}"><small>${j.slice(0,3)}</small>${jour(st.start,i).getDate()}</button>`).join("");
   const re = reste(M,dj), db = double(M,dj), B = BY[x.b], D = BY[x.d];
   const k = ["b","d"].reduce((s,m) => s+(PO[x[m]]?.k || 0),0), p = ["b","d"].reduce((s,m) => s+(PO[x[m]]?.p || 0),0), b = bilan(M);
@@ -276,7 +277,7 @@ function drawDeck() {
   $("dfl").innerHTML = puces(["tous","d","b"],df); $("pile").classList.toggle("court",!!t);
   $("pile").innerHTML = L.length ? (L[1] ? sl(L[1],"next") : "")+sl(L[0],"") : `<p class="box">Tu as tout trié. Retrouve tes choix dans Recettes, avec les filtres Validées et Refusées.</p>`;
   $("ret").hidden = !passe.length; $("nb").textContent = restantes("tous").length || "";
-  $("dates").textContent = L.length ? "À gauche je garde, à droite je passe" : "Tout est trié";
+  $("dates").textContent = L.length ? "← je garde · je passe →" : "Tout est trié";
   $("compo").hidden = !t; $("compo").textContent = `Composer ma semaine (${t} ${pl("validée",t)})`; glisse();
 }
 function vote(id,q) { // q = "oui", "non" ou "" pour effacer
@@ -377,18 +378,17 @@ function listeChoix() {
 }
 function reglages() {
   const p = st.prof || {}, o = (v,t,c) => `<option value="${v}" ${v == c ? "selected" : ""}>${t}</option>`;
-  show("Réglages",`<h3 style="margin-top:4px">Ton profil</h3><div class="f2"><label>Sexe<select id="p-sexe">${o("h","Homme",p.sexe)}${o("f","Femme",p.sexe)}</select></label><label>Âge<input id="p-age" type="number" inputmode="numeric" min="18" max="99" value="${p.age ?? ""}"></label><label>Taille en cm<input id="p-taille" type="number" inputmode="numeric" min="120" max="230" value="${p.taille ?? ""}"></label><label>Poids en kg<input id="p-poids" type="number" inputmode="decimal" step="0.1" min="35" max="250" value="${p.poids ?? ""}"></label></div>
+  show("Paramètres",`<h3 style="margin-top:4px">Ton profil</h3><div class="f2"><label>Sexe<select id="p-sexe">${o("h","Homme",p.sexe)}${o("f","Femme",p.sexe)}</select></label><label>Âge<input id="p-age" type="number" inputmode="numeric" min="18" max="99" value="${p.age ?? ""}"></label><label>Taille en cm<input id="p-taille" type="number" inputmode="numeric" min="120" max="230" value="${p.taille ?? ""}"></label><label>Poids en kg<input id="p-poids" type="number" inputmode="decimal" step="0.1" min="35" max="250" value="${p.poids ?? ""}"></label></div>
   <label class="f1" style="margin-top:12px">Activité<select id="p-act">${["1.2","1.375","1.55","1.725"].map(k => o(k,ACT[k],p.act ?? 1.55)).join("")}</select></label><p class="box" id="p-res"></p>
   <h3>Cuisine</h3><label class="f1">Rythme<select id="p-deux">${o(1,"Un plat pour deux soirs de suite",+st.deux)}${o(0,"Un plat différent chaque soir",+st.deux)}</select></label>
   <h3>Apparence</h3><label class="f1">Couleurs<select id="p-nuit">${o(0,"Claires",+st.nuit)}${o(1,"Sombres",+st.nuit)}</select></label>
-  <h3>Aliments</h3><p class="note" style="margin:0">${st.excl.length ? "Exclus : "+st.excl.map(k => ING[k].n).join(", ")+"." : "Aucun aliment exclu."}</p><button class="big" id="go-ex">Exclure des aliments</button>
   <h3>Changer d'appareil</h3><p class="note" style="margin:0">Copie tes choix ici, puis colle-les dans l'appli sur l'autre appareil.</p><button class="big" id="exp">Copier mes choix</button><label class="f1" style="margin-top:14px">Code copié depuis l'autre appareil<input type="search" id="imp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton code ici"></label><button class="big" id="imp-ok">Reprendre ces choix</button><p class="note" id="imp-r" role="status" style="margin-top:8px"></p>`);
   res();
 }
 const res = () => { $("p-res").textContent = st.prof ? `Objectif par jour : environ ${BES.k} kcal et ${BES.p} g de protéines${st.prof.act > 1.2 ? ", dont 300 kcal de plus que tes dépenses pour prendre du muscle" : ". Quand tu commences tes séances, change ton activité ici : les portions augmentent pour prendre du muscle"}. C'est une estimation : pèse-toi chaque semaine et ajuste.` : "Remplis ton âge (18 ans ou plus), ta taille et ton poids pour calculer tes portions."; };
 function exclure() {
   const F = {}; for (const k in ING) (F[ING[k].f] ??= []).push(k);
-  show("Exclure des aliments",`<p class="note">Touche un aliment pour ne plus le voir. Les plats prévus qui en contiennent sont remplacés tout de suite.</p>`+Object.entries(F).map(([f,L]) =>
+  show("Aliments à bannir",`<p class="note">Touche un aliment pour ne plus le voir, et touche-le encore pour le remettre. Les plats prévus qui en contiennent sont remplacés tout de suite.</p>`+Object.entries(F).map(([f,L]) =>
     `<h3>${f}</h3><div class="chips">${L.map(k => `<label><input type="checkbox" id="ex-${k}" ${st.excl.includes(k) ? "checked" : ""}>${vig(k)}${ING[k].n}</label>`).join("")}</div>`).join(""));
 }
 function repare() { // remplace les plats devenus impossibles en gardant l'équilibre
@@ -405,11 +405,11 @@ addEventListener("keydown",e => { if (vue() !== "t" || $("dlg").open || /INPUT|S
 const nouvelle = () => { st.meals = generer({...st,avant:st.meals.flatMap(x => [x.b,x.d])}); st.cart = {}; };
 $("gen").onclick = () => change(() => { st.start = lundi(); dj = null; nouvelle(); st.home = st.home.filter(k => GARDE.includes(k)); },"Nouvelle semaine générée");
 $("releve").textContent = jour(RELEVE,0).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-$("open-set").onclick = reglages; $("close").onclick = () => $("dlg").close();
+$("open-set").onclick = reglages; $("open-ex").onclick = exclure; $("close").onclick = () => $("dlg").close();
 $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("undo").onclick = () => { if (prev) { st = {...prev,oui:st.oui,non:st.non}; prev = null; applique(); draw(); save(); } $("toast").hidden = true; };
 $("db").onchange = e => { const id = e.target.id;
-  if (id.startsWith("ex-")) { const k = id.slice(3), on = e.target.checked; change(() => { st.excl = on ? [...st.excl,k] : st.excl.filter(x => x !== k); repare(); },`${on ? "Exclu" : "De nouveau possible"} : ${ING[k].n}`); }
+  if (id.startsWith("ex-")) { const k = id.slice(3), on = e.target.checked; change(() => { st.excl = on ? [...st.excl,k] : st.excl.filter(x => x !== k); repare(); },`${on ? "Banni" : "De nouveau possible"} : ${ING[k].n}`); }
   else if (id === "p-nuit") { st.nuit = e.target.value === "1"; applique(); save(); }
   else if (id === "p-deux") change(() => { st.deux = e.target.value === "1"; nouvelle(); },"Rythme changé, nouvelle semaine générée");
   else if (id.startsWith("p-")) { const p = profil(Object.fromEntries(["sexe","age","taille","poids","act"].map(k => [k,$("p-"+k).value]))); if (p) change(() => { st.prof = p; applique(); repare(); },"Portions ajustées"); res(); } };
@@ -428,8 +428,7 @@ addEventListener("hashchange",() => { draw(); scrollTo(0,0); });
 document.addEventListener("click",e => {
   // toute la carte ouvre la recette, photo comprise : Safari n'étend pas toujours le bouton du titre à la photo
   const b = e.target.closest("button") || e.target.closest(".matin,.soir,.tile,.sl")?.querySelector(".go,.nom"); if (!b || !ready) return; if (saute && performance.now()-saute < 250 && b.closest(".sl")) return; const {o,s,p,f,h,k,v,j,e:et,t,q} = b.dataset;
-  if (b.id === "go-ex") exclure();
-  else if (b.id === "exp") { const t = "repas:"+btoa(JSON.stringify(st)), fin = m => { $("imp-r").textContent = m; }; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => fin("Tes choix sont copiés."),() => { $("imp").value = t; $("imp").select(); fin("La copie automatique a échoué. Copie le code affiché dans le champ."); }); }
+  if (b.id === "exp") { const t = "repas:"+btoa(JSON.stringify(st)), fin = m => { $("imp-r").textContent = m; }; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => fin("Tes choix sont copiés."),() => { $("imp").value = t; $("imp").select(); fin("La copie automatique a échoué. Copie le code affiché dans le champ."); }); }
   else if (b.id === "imp-ok") { let v = null; try { v = valide(JSON.parse(atob($("imp").value.trim().replace(/^repas:/,"")))); } catch {} if (v) { $("dlg").close(); dj = null; change(() => { st = v; applique(); st.meals = st.deux ? st.meals : varie(st.meals,st); },"Tes choix sont repris"); } else $("imp-r").textContent = "Ce code n'est pas complet. Copie-le à nouveau depuis l'autre appareil."; }
   else if (q) { const id = b.dataset.id, deja = st[q].includes(id); vote(id,deja ? "" : q); passe = passe.filter(x => x !== id); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed",st[x.dataset.q].includes(id))); draw(); }
   else if (et) b.setAttribute("aria-pressed",b.getAttribute("aria-pressed") !== "true");
@@ -441,7 +440,7 @@ document.addEventListener("click",e => {
   else if (k) { if (b.closest("#cfl")) { cf = k; listeChoix(); } else if (b.closest("#dfl")) { df = k; drawDeck(); } else { filtre = k; drawRecs(); } }
   else if (h) { const on = !st.home.includes(h); change(() => { st.home = on ? [...st.home,h] : st.home.filter(x => x !== h); delete st.cart[h]; },`${on ? "Déjà chez toi" : "À acheter"} : ${ING[h].n}`); }
 });
-function pret(t) { ready = true; $("gen").disabled = $("open-set").disabled = false; msg(t); }
+function pret(t) { ready = true; $("gen").disabled = $("open-set").disabled = $("open-ex").disabled = false; msg(t); }
 function local() { if (ready) return; let brut = null; try { brut = JSON.parse(localStorage.getItem(KEY)); st = valide(brut) || st; } catch {} applique();
   const m = brut && brut.rythme !== 2 ? varie(st.meals,st) : st.meals; pret(""); if (m !== st.meals) change(() => { st.meals = m; },"Un plat différent chaque soir"); else draw(); }
 draw();
