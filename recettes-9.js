@@ -82,6 +82,8 @@ const ING = {
   mangue:{"n":"mangue surgelée","p":8.86667,"pr":0.7,"k":62,"u":"g","c":"#ffab2e","f":"Fruits et fruits à coque","long":1,"w":[450,"sachet"],"b":"Carrefour"},
   ananas:{"n":"ananas en boîte égoutté","p":5.85294,"pr":0.4,"k":60,"u":"g","c":"#ffd84a","f":"Fruits et fruits à coque","long":1,"w":[340,"boîte"],"b":"Carrefour"}
 };
+// Nutri-Score de chaque produit : Open Food Facts, calcul 2023. En minuscule : estimé avec la même formule, sans note officielle.
+const NS = Object.fromEntries("avoine:A pain:B riz:A pates:A semoule:A boulgour:A nouilles:B gnocchi:C tortilla:A pdt:a patate:b lait:B skyr:A fblanc:A cottage:C emmental:C mozza:C parmesan:D feta:D creme:D oeuf:A poulet:a cuisse:a dinde:a boeuf:b porc:a saumon:A colin:A crevettes:B thon:A sardine:B maquereau:A tofu:A lentilles:A corail:A pois:A rouges:A hblancs:A brocoli:A epinards:A hverts:A ppois:a mais:A carotte:a courgette:a poivron:a poireau:a chou:a champi:a butternut:a tomates:A oignon:a banane:A pomme:a orange:a poire:a kiwi:a clem:a rouge:A noix:A amandes:A cacahuete:C coco:E citron:a miel:e choco:E huile:B aubergine:a choufleur:A quinoa:A sarrasin:C bun:C jambon:C saucisse:d cabillaud:A ricotta:C avocat:a mangue:A ananas:A".split(" ").map(x => x.split(":")));
 // m "b" petit-déjeuner, "d" dîner. t minutes. i quantités de base, ajustées au profil. four = demande un four. nb = se réchauffe mal.
 const REC = [
  {id:"b-porridge",m:"b",n:"Porridge banane et cacahuète",t:8,i:{avoine:60,lait:250,skyr:60,banane:1,cacahuete:15},pl:"cannelle",
@@ -411,8 +413,8 @@ const RELEVE = "2026-12-28"; // prix Carrefour, en Drive
 const CASES = ["b","m","d"], TOUT = ["b","m","d","c"], TYPE = {b:"b",m:"d",d:"d",c:"c"}, CAP0 = {b:2,m:5,d:5};
 let CAP = {...CAP0}, ACTIF = {b:true,m:false,d:true}, SEMAINE = 49, STOCK = {}, AISE = 1;
 const actives = () => CASES.filter(c => ACTIF[c]), prixMax = t => { const L = CASES.filter(c => TYPE[c] === t), A = L.filter(c => ACTIF[c]); return Math.max(...(A.length ? A : L).map(c => CAP[c])); };
-function mode(repas,cap,stock = {}) { // repas actifs, prix maximum de chacun, contenu du placard
-  ACTIF = {...repas}; CAP = {...cap}; STOCK = stock; const A = actives(); SEMAINE = Math.round(A.reduce((a,c) => a+CAP[c],0)*700)/100;
+function mode(repas,cap,stock = {},o = {}) { // repas actifs, prix maximum de chacun, contenu du placard
+  ENVIE = o.envie || []; NOTE = o.note || ""; ACTIF = {...repas}; CAP = {...cap}; STOCK = stock; const A = actives(); SEMAINE = Math.round(A.reduce((a,c) => a+CAP[c],0)*700)/100;
   AISE = Math.min(1,A.reduce((a,c) => a+CAP0[c],0)*7/(SEMAINE || 1)); // budget plus large : le prix pèse moins dans le choix
 }
 const COL = [ // collations sans cuisson, pour compléter les protéines de la journée
@@ -421,12 +423,27 @@ const COL = [ // collations sans cuisson, pour compléter les protéines de la j
 const GARDE = Object.keys(ING).filter(k => ING[k].long);
 for (const c of COL) { c.m = "c"; c.t ??= 3; c.pl = "rien"; c.s = []; }
 const BY = Object.fromEntries([...REC,...COL].map(r => [r.id,r]));
-for (const r of [...REC,...COL]) {
+const classe = r => {
   const has = (...a) => a.some(k => r.i[k]);
   r.legume = has("lentilles","corail","pois","rouges","hblancs"); r.gras = has("saumon","sardine","maquereau");
   r.poisson = r.gras || has("colin","thon","crevettes","cabillaud"); r.rouge = has("boeuf"); r.viande = has("poulet","cuisse","dinde","boeuf","porc","jambon","saucisse");
   r.base = r.poisson ? "poisson" : has("poulet","cuisse","dinde","saucisse") ? "volaille" : r.rouge ? "boeuf" : has("porc","jambon") ? "porc" : "vege";
-}
+};
+[...REC,...COL].forEach(classe);
+// Envies : cuisines rangées à la main, « léger » et « végétarien » calculés d'après les ingrédients.
+const CUISINE = {
+  italien:"pates-thon bolo dinde-pois crevettes-pates saumon-pates thon-gratin sardines-pates poulet-pates dinde-gnocchis lasagnes carbo mozza-pois pizzatortilla pizzapoulet risotto risottochampi maqpates pouletgnocchi poulettomatefour lentbolo ricottapates frittata v-gnocchijambon coquillettes",
+  asiatique:"tofu curry dahl dinde-chou crevettes-nouilles crevettes-curry porc-riz colin-coco poulet-coco boeuf-riz corail-coco tofu-nouilles riz-oeufs crevettesriz porccaramel porccurry pouletcacahuete pouletnouilles dindecurrychou boeufnouilles tofucoco saumon-riz v-nouillesoeuf v-crevrapide saumonlentcorail",
+  mexicain:"chili poulet-fajitas dinde-chili burrito chili-veg quesadillas crevettestacos dindewrap tacosboeuf v-wrapthon v-quesarapide",
+  soleil:"sardines shakshuka colin-semoule poulet-semoule poulet-basq boulettes moussaka aubfeta pouletaubergine v-couscousfeta v-semoulesardine pouletcitron pois-epinards lentilles-feta poischoufleur dindeescalope pouletquinoa",
+  maison:"saumon colin maquereau soupe poulet-four colin-four porc-pommes porc-lentilles cuisses cuisses-riz dinde-creme hachis thon-pdt sardines-pdt galettecomplete galettesaumon cabillaudpuree parmentierpoisson porcchou saucisselent saucissepuree boeufcarottes courgefarcie jambonendive choufleurgratin v-croque v-omelette omelette"};
+for (const c in CUISINE) for (const x of CUISINE[c].split(" ")) BY["d-"+x].cui = c;
+const RICHE = ["emmental","mozza","parmesan","feta","creme","coco","ricotta","gnocchi","saucisse","jambon","bun","cacahuete"];
+const ENVIES = {italien:["Italien",r => r.cui === "italien"],asiatique:["Asiatique",r => r.cui === "asiatique"],mexicain:["Mexicain",r => r.cui === "mexicain"],soleil:["Méditerranée et Orient",r => r.cui === "soleil"],maison:["Cuisine de chez nous",r => r.cui === "maison"],
+  leger:["Léger",r => !RICHE.some(k => r.i[k]) && Object.keys(r.i).reduce((a,k) => a+(ING[k].f === "Légumes" ? r.i[k] : 0),0) >= 150],vege:["Sans viande ni poisson",r => !r.viande && !r.poisson],poisson:["Poisson",r => r.poisson],vite:["15 min ou moins",r => r.t <= 15]};
+let ENVIE = [], NOTE = ""; // envies choisies, Nutri-Score minimum
+const envie = r => ENVIE.some(e => ENVIES[e][1](r));
+const noteOk = (k,n = NOTE) => !n || k === "huile" || !NS[k] || NS[k].toUpperCase() <= n; // l'huile de cuisson n'est pas comptée
 // Besoins : formule de Mifflin-St Jeor × activité, plus 300 kcal et 1,8 g de protéines par kilo pour prendre du muscle.
 // Sans sport : pas de surplus et 1,4 g par kilo, car le surplus irait surtout en graisse.
 const ACT = {1.375:"1 à 2 séances de sport par semaine",1.55:"3 à 4 séances de sport par semaine",1.725:"5 séances ou plus par semaine",1.2:"Pas encore de séances"};
@@ -453,8 +470,15 @@ function ajuste(r,B) { // cherche les quantités les plus proches des besoins, s
   }
   return best;
 }
+// Recettes et ingrédients ajoutés par l'utilisateur. Leurs quantités restent telles quelles.
+function perso(rec = [],ing = {}) {
+  for (let i = REC.length-1; i >= 0; i--) if (REC[i].perso) { delete BY[REC[i].id]; REC.splice(i,1); }
+  for (const k in ING) if (ING[k].perso && !ing[k]) delete ING[k];
+  for (const k in ing) ING[k] = {n:ing[k].n,p:ing[k].p/ing[k].w*1000,pr:ing[k].pr,k:ing[k].k,u:"g",c:"#9db8a5",f:ing[k].f,long:1,w:[ing[k].w,"paquet"],perso:1};
+  for (const x of rec) { const r = {...x,pl:"rien",perso:1}; classe(r); REC.push(r); BY[r.id] = r; }
+}
 let PO = {}, BES; // portions par recette
-function regle(prof) { BES = besoins(prof); PO = Object.fromEntries([...REC.map(r => [r.id,ajuste(r,BES)]),...COL.map(r => [r.id,{i:r.i,...somme(r.i)}])]); }
+function regle(prof) { BES = besoins(prof); PO = Object.fromEntries([...REC.map(r => [r.id,r.perso ? {i:r.i,...somme(r.i)} : ajuste(r,BES)]),...COL.map(r => [r.id,{i:r.i,...somme(r.i)}])]); }
 regle(null);
 let NON = new Set(), OUI = new Set(), GOUT = {};
 function gouts(oui = [],non = []) { // apprend les ingrédients aimés à partir des recettes validées et refusées
@@ -463,7 +487,7 @@ function gouts(oui = [],non = []) { // apprend les ingrédients aimés à partir
   for (const k in T) GOUT[k] = T[k][0]/(T[k][1]+2);
 }
 const affinite = r => { const L = Object.keys(r.i).filter(k => GOUT[k] !== undefined); return L.length ? L.reduce((a,k) => a+GOUT[k],0)/L.length : 0; };
-const pool = (m,excl) => possibles(m,excl).filter(r => !NON.has(r.id)), possibles = (m,excl) => REC.filter(r => r.m === TYPE[m] && PO[r.id].c <= CAP[m] && !Object.keys(r.i).some(k => excl.includes(k)));
+const pool = (m,excl) => possibles(m,excl).filter(r => !NON.has(r.id)), possibles = (m,excl) => REC.filter(r => r.m === TYPE[m] && PO[r.id].c <= CAP[m] && !Object.keys(r.i).some(k => excl.includes(k) || (!r.perso && !noteOk(k))));
 function rng(s) { return () => { s = (s*1664525+1013904223) >>> 0; return s/4294967296; }; }
 const melange = (a,rnd) => { a = [...a]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 // Deux dîners identiques de suite (lundi-mardi, mercredi-jeudi, vendredi-samedi) = cuisinés en une fois.
@@ -488,7 +512,7 @@ function note(meals,fav = [],deux = false) { // plus bas = mieux
     if (d && e && d !== e && d.base === e.base) s += 8; if (d && i < 5 && !(deux && reste(meals,i))) s += Math.max(0,d.t-30)*.2; // plus rapide en semaine
     if (i && x.b && x.b === meals[i-1].b) s += 12;
     if (x.d && !(deux && reste(meals,i))) { if (vus.has(x.d)) s += deux ? 40 : 200; vus.add(x.d); }
-    for (const r of [x.b,x.m,x.d]) { if (fav.includes(r)) s -= 5; if (r && !OUI.has(r)) s += (OUI.size ? 9 : 0)-6*affinite(BY[r]); } });
+    for (const r of [x.b,x.m,x.d]) { if (fav.includes(r)) s -= 5; if (r && ENVIE.length && BY[r].m === "d" && !envie(BY[r])) s += 26; if (r && !OUI.has(r)) s += (OUI.size ? 9 : 0)-6*affinite(BY[r]); } });
   const L = courses(meals); s += Math.max(0,L.reduce((a,x) => a+x.c,0)-SEMAINE+1)*8; // reste sous le budget en caisse
   for (const k in STOCK) if (!ING[k]?.long) { const g = ING[k], q = STOCK[k]-meals.reduce((a,x) => a+TOUT.reduce((b,c) => b+(PO[x[c]]?.i[k] || 0),0),0); if (q > 0) s += q*g.p/(g.u === "pc" ? 1 : 1000); } // finir le frais du placard
   return s+L.reduce((a,x) => a+(ING[x.k].long ? .7 : 1.2)*AISE*x.c,0); // limite les paquets entamés
@@ -498,7 +522,7 @@ const neuf = (T,avant = []) => { const N = T.filter(r => !avant.includes(r.id));
 // Remplace un repas à la fois tant que la semaine s'améliore : c'est ce qui fait partager les paquets entre plusieurs plats.
 function affine(meals,places,{excl = [],fav = [],deux = false,avant = []} = {},rnd = Math.random) {
   const m = meals.map(x => ({...x})); let s = note(m,fav,deux);
-  const P = {}; for (const k of new Set(places.map(x => x[0]))) { const T = pool(k,excl), o = T.filter(r => OUI.has(r.id)); P[k] = [...melange(neuf(o,avant),rnd).slice(0,30),...melange(neuf(T.filter(r => !OUI.has(r.id)),avant),rnd).slice(0,40)]; }
+  const P = {}; for (const k of new Set(places.map(x => x[0]))) { const T = pool(k,excl), o = T.filter(r => OUI.has(r.id)); P[k] = [...(ENVIE.length && k !== "b" ? melange(neuf(T.filter(envie),avant),rnd).slice(0,40) : []),...melange(neuf(o,avant),rnd).slice(0,30),...melange(neuf(T.filter(r => !OUI.has(r.id)),avant),rnd).slice(0,40)]; }
   for (let tour = 0; tour < 3; tour++) { let mieux = false;
     for (const [k,...J] of melange(places,rnd)) { let garde = m[J[0]][k];
       for (const r of P[k]) { if (J.length > 1 && k === "d" && r.nb) continue; if (r.id === garde) continue; for (const j of J) m[j][k] = r.id; const n = note(m,fav,deux); if (n < s-1e-6) { s = n; garde = r.id; mieux = true; } }
@@ -530,4 +554,4 @@ function compose({excl = [],fav = [],deux = false,avant = []} = {},rnd = Math.ra
   const P = c => best.every(x => x[c]);
   return affine(best,[...(P("b") ? [["b",0,4],["b",1,5],["b",2,6],["b",3]] : []),...(P("m") ? best.map((_,i) => ["m",i]) : []),...(!P("d") ? [] : deux ? [["d",0,1],["d",2,3],["d",4,5],["d",6]] : best.map((_,i) => ["d",i]))],{excl,fav,deux,avant},rnd);
 }
-if (typeof module !== "undefined") module.exports = {mode,actives,caisse,CASES,COL,SEM:() => SEMAINE,gouts,affinite,ING,REC,BY,CAP:() => CAP,PO:() => PO,BES:() => BES,regle,pool,rng,bilan,generer,varie,note,courses,reste,double};
+if (typeof module !== "undefined") module.exports = {NS,ENVIES,noteOk,perso,mode,actives,caisse,CASES,COL,SEM:() => SEMAINE,gouts,affinite,ING,REC,BY,CAP:() => CAP,PO:() => PO,BES:() => BES,regle,pool,rng,bilan,generer,varie,note,courses,reste,double};
